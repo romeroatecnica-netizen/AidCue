@@ -1,0 +1,1108 @@
+import {t10} from '../i18n/helpers';
+import type {LocalizedText} from '../types';
+
+export interface TrustNavLabels {
+  about: LocalizedText;
+  contact: LocalizedText;
+  privacy: LocalizedText;
+  cookies: LocalizedText;
+  legal: LocalizedText;
+  cookieSettings: LocalizedText;
+  backToTrainer: LocalizedText;
+  legalSectionTitle: LocalizedText;
+}
+
+export const TRUST_NAV_LABELS: TrustNavLabels = {
+  about: t10(
+    'About Us',
+    'Sobre nosotros',
+    'À propos',
+    'Über uns',
+    'Sobre nós',
+    'من نحن',
+    'हमारे बारे में',
+    'О проекте',
+    '关于我们',
+    '運営者情報',
+  ),
+  contact: t10(
+    'Contact',
+    'Contacto',
+    'Contact',
+    'Kontakt',
+    'Contato',
+    'اتصل بنا',
+    'संपर्क करें',
+    'Контакты',
+    '联系我们',
+    'お問い合わせ',
+  ),
+  privacy: t10(
+    'Privacy Policy',
+    'Política de Privacidad',
+    'Confidentialité',
+    'Datenschutz',
+    'Privacidade',
+    'سياسة الخصوصية',
+    'गोपनीयता नीति',
+    'Конфиденциальность',
+    '隐私政策',
+    'プライバシーポリシー',
+  ),
+  cookies: t10(
+    'Cookies Policy',
+    'Política de Cookies',
+    'Politique de Cookies',
+    'Cookie-Richtlinie',
+    'Política de Cookies',
+    'سياسة ملفات الارتباط',
+    'कुकी नीति',
+    'Политика Cookie',
+    'Cookie 政策',
+    'Cookie ポリシー',
+  ),
+  legal: t10(
+    'Legal Notice',
+    'Aviso Legal',
+    'Mentions Légales',
+    'Impressum',
+    'Aviso Legal',
+    'إشعار قانوني',
+    'कानूनी सूचना',
+    'Правовая информация',
+    '法律声明',
+    '法的表記',
+  ),
+  cookieSettings: t10(
+    'Cookie Preferences',
+    'Configurar cookies',
+    'Gérer les cookies',
+    'Cookie-Einstellungen',
+    'Configurar cookies',
+    'إعدادات ملفات الارتباط',
+    'कुकी प्राथमिकताएं',
+    'Настройки Cookie',
+    'Cookie 设置',
+    'Cookie 設定',
+  ),
+  backToTrainer: t10(
+    'Back to Training Workspace',
+    'Volver al Entrenador',
+    'Retour à l’outil',
+    'Zurück zum Trainer',
+    'Voltar ao Treinador',
+    'العودة إلى التدريب',
+    'प्रशिक्षण टूल पर लौटें',
+    'Вернуться к тренажёру',
+    '返回急救训练台',
+    'トレーナーに戻る',
+  ),
+  legalSectionTitle: t10(
+    'Trust, Legal & Publisher Information',
+    'Información Legal y de Confianza',
+    'Informations Légales & Confiance',
+    'Rechtliches & Vertrauen',
+    'Informações Legais e Transparência',
+    'المعلومات القانونية والثقة',
+    'विश्वास और कानूनी जानकारी',
+    'Правовая информация',
+    '信任与法律信息',
+    '運営・法務情報',
+  ),
+};
+
+export interface AboutContent {
+  title: LocalizedText;
+  subtitle: LocalizedText;
+  paragraphs: LocalizedText[];
+  verificationHeading: LocalizedText;
+  verificationItems: LocalizedText[];
+}
+
+export const ABOUT_CONTENT: AboutContent = {
+  title: t10(
+    'About Bastelar & AidCue',
+    'Sobre nosotros — Bastelar y AidCue',
+    'À propos de Bastelar et AidCue',
+    'Über Bastelar & AidCue',
+    'Sobre nós — Bastelar e AidCue',
+    'من نحن — Bastelar و AidCue',
+    'हमारे बारे में — Bastelar और AidCue',
+    'О проекте Bastelar и AidCue',
+    '关于我们 — Bastelar 与 AidCue',
+    '私たちについて — Bastelar と AidCue',
+  ),
+  subtitle: t10(
+    'Independent educational web tools built for clarity, accessibility, and privacy.',
+    'Herramientas educativas independientes diseñadas con foco en la claridad, la utilidad práctica y la privacidad.',
+    'Outils éducatifs indépendants conçus pour la clarté, l’accessibilité et le respect de la vie privée.',
+    'Unabhängige Bildungs-Webtools mit Fokus auf Klarheit, Praxistauglichkeit und Datenschutz.',
+    'Ferramentas educativas independentes criadas com foco em clareza, utilidade prática e privacidade.',
+    'أدوات تعليمية مستقلة مصممة للوضوح وسهولة الوصول وحماية الخصوصية.',
+    'स्पष्टता, व्यावहारिक उपयोगिता और गोपनीयता के लिए निर्मित स्वतंत्र शैक्षिक वेब उपकरण।',
+    'Независимые образовательные веб-инструменты с акцентом на наглядность и конфиденциальность.',
+    '注重清晰度、实用性与隐私保护的独立教育网页工具。',
+    '分かりやすさ・実用性・プライバシーを重視して開発された独立系教育Webツールです。',
+  ),
+  paragraphs: [
+    t10(
+      'AidCue (aidcue.bastelar.com) is an interactive first-aid study resource published by Bastelar (bastelar.com), an independent digital project based in Spain focused on practical, deterministic browser utilities. Every tool in the Bastelar ecosystem is built to run fast, cleanly, and without unnecessary user accounts or invasive trackers.',
+      'AidCue (aidcue.bastelar.com) es un proyecto educativo publicado dentro de bastelar.com, una iniciativa digital independiente desarrollada desde España centrada en utilidades prácticas y formativas accesibles directamente desde el navegador. Todas nuestras herramientas funcionan sin registros obligatorios ni dependencia de servidores externos para guardar tu progreso.',
+      'AidCue (aidcue.bastelar.com) est un outil pédagogique publié sur bastelar.com, une initiative numérique indépendante basée en Espagne dédiée aux utilitaires pratiques fonctionnant directement dans le navigateur sans inscription obligatoire.',
+      'AidCue (aidcue.bastelar.com) ist eine interaktive Lernanwendung von bastelar.com, einem unabhängigen Webprojekt aus Spanien für praxisnahe, lokal im Browser laufende Bildungs- und Alltagswerkzeuge ohne Registrierungszwang.',
+      'AidCue (aidcue.bastelar.com) é um recurso educativo publicado no domínio bastelar.com, uma iniciativa digital independente desenvolvida na Espanha focada em ferramentas práticas que funcionam diretamente no navegador, sem cadastros obrigatórios.',
+      'AidCue (aidcue.bastelar.com) هو مورد تعليمي تفاعلي ضمن منصة bastelar.com، وهي مبادرة رقمية مستقلة في إسبانيا تركز على أدوات تعليمية وعملية تعمل مباشرة في المتصفح دون الحاجة لتسجيل حساب.',
+      'AidCue (aidcue.bastelar.com) स्पेन में विकसित एक स्वतंत्र डिजिटल पहल bastelar.com का हिस्सा है, जो बिना अनिवार्य लॉगिन के सीधे ब्राउज़र में चलने वाले व्यावहारिक और शैक्षिक उपकरण प्रदान करता है।',
+      'AidCue (aidcue.bastelar.com) — интерактивный учебный проект платформы bastelar.com, независимой цифровой инициативы из Испании, создающей практичные браузерные инструменты без обязательной регистрации.',
+      'AidCue（aidcue.bastelar.com）是总部位于西班牙的独立数字教育项目 bastelar.com 推出的交互式急救学习工具，致力于提供无需强制注册、直接在浏览器本地运行的实用学习资源。',
+      'AidCue（aidcue.bastelar.com）は、スペイン発の独立系Webプロジェクト bastelar.com が提供するインタラクティブな応急手当学習ツールです。会員登録不要でブラウザ上で軽快かつ安全に動作します。',
+    ),
+    t10(
+      'Our educational mission with AidCue is to help families, parents, caregivers, educators, and learners visually review and practice critical differences across adult, child (1–8 years), and infant (<1 year) emergency sequences—from CPR compression rhythm and choking relief to water safety, severe bleeding, burns, and the recovery position. It serves strictly as a visual study aid alongside certified hands-on first-aid courses.',
+      'El propósito educativo de AidCue es ayudar a familias, cuidadores, docentes y personas en formación a visualizar y repasar las diferencias críticas entre adultos, niños (1–8 años) y lactantes (<1 año) en emergencias frecuentes: RCP con metrónomo, atragantamiento, seguridad acuática, hemorragias, quemaduras y posición lateral de seguridad. Funciona como material didáctico de repaso complementario a la formación presencial certificada.',
+      'Notre objectif pédagogique avec AidCue est d’aider les familles, parents, enseignants et apprenants à visualiser les différences essentielles entre adulte, enfant et nourrisson (RCP, étouffement, sécurité aquatique, hémorragies, brûlures, PLS), en complément d’une formation pratique certifiée.',
+      'Unser Bildungsziel mit AidCue ist es, Familien, Eltern, Lehrkräfte und Lernende beim visuellen Verständnis der Unterschiede zwischen Erwachsenen, Kindern und Säuglingen (HLW, Verschlucken, Wasserrettung, Blutungen, Verbrennungen, stabile Seitenlage) ergänzend zu zertifizierten Praxiskursen zu unterstützen.',
+      'Nosso propósito educativo com o AidCue é ajudar famílias, cuidadores, professores e estudantes a visualizar as diferenças essenciais entre adulto, criança e lactente (RCP, engasgo, segurança na água, hemorragias, queimaduras e posição lateral de segurança), como apoio complementar a cursos presenciais certificados.',
+      'هدفنا التعليمي في AidCue هو مساعدة الأسر والمربين والمعلمين والمتدربين على استيعاب الفروق الجوهرية بين البالغين والأطفال والرضع في حالات الإنعاش والاختناق والسلامة المائية والحروق والنزيف، كمادة تدريبية مساندة للدورات العملية المعتمدة.',
+      'AidCue का उद्देश्य परिवारों, अभिभावकों, शिक्षकों और प्रशिक्षुओं को वयस्क, बच्चे और शिशु के लिए सीपीआर, चोकिंग, जल बचाव, रक्तस्राव और जलन के अंतर को विजुअल रूप से समझाने में मदद करना है—जो प्रमाणित व्यावहारिक प्रशिक्षण के पूरक के रूप में कार्य करता है।',
+      'Образовательная цель AidCue — помочь семьям, родителям, педагогам и учащимся наглядно закрепить ключевые различия помощи взрослым, детям и младенцам (СЛР, удушье, спасение на воде, кровотечения, ожоги, боковое положение) в дополнение к очным сертифицированным курсам.',
+      'AidCue 的教育目标是帮助家庭成员、看护人员、教师与学习者直观掌握成人、儿童与婴儿在心肺复苏、气道梗阻、涉水救援、出血、烧烫伤及恢复体位上的关键差异，作为线下认证实操急救培训的有益补充。',
+      'AidCueの教育目的は、ご家族・保護者・教育関係者・学習者が、成人・小児・乳児における心肺蘇生（CPR）、窒息対応、水辺の安全、止血、熱傷、回復体位の重要な違いを視覚的に復習し、認定実技講習の補助教材として活用できるようにすることです。',
+    ),
+    t10(
+      'All instructional sequences and diagrams are created by the Bastelar web development and educational editorial team, structured around public international consensus guidelines (such as the European Resuscitation Council, American Heart Association, and ILCOR recommendations). Every protocol is periodically reviewed for anatomical clarity, multilingual accuracy, and explicit safety cautions.',
+      'Los contenidos, diagramas vectoriales y escenarios han sido desarrollados por el equipo editorial y técnico de Bastelar tomando como referencia las directrices internacionales de consenso en soporte vital básico y primeros auxilios (como las guías públicas del ERC, AHA e ILCOR). Revisamos periódicamente la precisión terminológica en los 10 idiomas y mantenemos un canal directo de contacto en contacto@bastelar.com para cualquier corrección o mejora.',
+      'L’ensemble des schémas et scénarios est développé par l’équipe éditoriale et technique de Bastelar en s’appuyant sur les recommandations publiques internationales (ERC, AHA, ILCOR), avec une révision régulière de la clarté pédagogique et des traductions.',
+      'Alle Abläufe und Diagramme werden vom Bastelar-Redaktions- und Entwicklerteam auf Grundlage öffentlich zugänglicher internationaler Leitlinien (ERC, AHA, ILCOR) erstellt und regelmäßig auf anatomische Genauigkeit sowie fachliche Klarheit geprüft.',
+      'Todos os roteiros e diagramas são desenvolvidos pela equipe técnica e editorial da Bastelar com base em diretrizes internacionais públicas de consenso em suporte básico de vida (ERC, AHA, ILCOR), passando por revisão periódica de clareza e tradução.',
+      'يتم تطوير جميع السيناريوهات والرسوم التوضيحية بواسطة فريق التحرير والتطوير في Bastelar استناداً إلى الإرشادات الدولية المعتمدة لدعم الحياة الأساسي (ERC و AHA و ILCOR)، مع مراجعة دورية للدقة اللغوية والطبية التعليمية.',
+      'सभी प्रोटोकॉल और एनीमेशन Bastelar की संपादकीय और तकनीकी टीम द्वारा अंतर्राष्ट्रीय सार्वजनिक दिशानिर्देशों (ERC, AHA, ILCOR) के आधार पर तैयार किए गए हैं और सटीकता के लिए इनकी नियमित समीक्षा की जाती है।',
+      'Все схемы и сценарии созданы редакционной и технической командой Bastelar на основе общедоступных международных рекомендаций по базовой реанимации (ERC, AHA, ILCOR) и регулярно проверяются на точность.',
+      '所有急救流程与矢量图解均由 Bastelar 编辑与工程团队参考国际公开复苏指南（ERC、AHA、ILCOR）编写，并定期核查多语言术语准确性和安全警示完整性。',
+      'すべての手順と図解は、Bastelarの編集・開発チームが国際的な一次救命処置の公開ガイドライン（ERC・AHA・ILCOR）を参考に設計し、解剖学的分かりやすさと多言語表現の正確性を定期的に見直しています。',
+    ),
+  ],
+  verificationHeading: t10(
+    'How We Select & Verify Content',
+    'Cómo seleccionamos y verificamos los contenidos',
+    'Sélection et vérification des contenus',
+    'Auswahl und Prüfung unserer Inhalte',
+    'Como selecionamos e verificamos os conteúdos',
+    'كيف نختار المحتوى ونتحقق منه',
+    'हम सामग्री का चयन और सत्यापन कैसे करते हैं',
+    'Как мы отбираем и проверяем материалы',
+    '我们如何筛选与核查内容',
+    'コンテンツの選定・検証方針',
+  ),
+  verificationItems: [
+    t10(
+      'Alignment with public Basic Life Support (ERC / AHA / ILCOR) educational standards.',
+      'Alineación con guías públicas de referencia en Soporte Vital Básico (ERC, AHA e ILCOR).',
+      'Alignement avec les référentiels publics de secourisme (ERC, AHA, ILCOR).',
+      'Ausrichtung an öffentlich zugänglichen Leitlinien von ERC, AHA und ILCOR.',
+      'Alinhamento com referências públicas de Suporte Básico de Vida (ERC, AHA, ILCOR).',
+      'التوافق مع المعايير التعليمية الدولية لدعم الحياة الأساسي (ERC / AHA / ILCOR).',
+      'सार्वजनिक बुनियादी जीवन समर्थन मानकों (ERC / AHA / ILCOR) के अनुरूप।',
+      'Соответствие международным образовательным стандартам (ERC / AHA / ILCOR).',
+      '遵循 ERC / AHA / ILCOR 公开基础生命支持教育标准。',
+      '国際的な一次救命処置の公開基準（ERC / AHA / ILCOR）に準拠。',
+    ),
+    t10(
+      'Clear separation between Adult, Child (1–8y), and Infant (<1y) techniques to prevent dangerous mix-ups.',
+      'Separación explícita entre Adulto, Niño (1–8 años) y Lactante (<1 año) para evitar errores críticos.',
+      'Distinction explicite Adulte, Enfant et Nourrisson pour éviter toute confusion.',
+      'Klare Trennung von Erwachsenen, Kindern und Säuglingen zur Vermeidung gefährlicher Verwechslungen.',
+      'Separação explícita entre Adulto, Criança e Lactente para evitar confusões perigosas.',
+      'فصل واضح بين البالغ والطفل والرضيع لتفادي الأخطاء الحرجة.',
+      'खतरनाक भ्रम से बचने के लिए वयस्क, बच्चे और शिशु तकनीकों का स्पष्ट पृथक्करण।',
+      'Чёткое разграничение техник для взрослых, детей и младенцев.',
+      '严格区分成人、儿童与婴儿处置差异，杜绝危险操作混淆。',
+      '成人・小児・乳児の手技を明確に分け、誤用を防止。',
+    ),
+    t10(
+      'Zero medical diagnosis claims: every screen highlights when to call local emergency services immediately.',
+      'Sin diagnóstico ni sustitución médica: destacamos siempre cuándo llamar de inmediato a emergencias (112 / número local).',
+      'Aucun diagnostic médical : rappel systématique d’appeler immédiatement les secours (112).',
+      'Keine medizinische Diagnose: Jeder Bereich betont, wann sofort der Notruf (112) zu wählen ist.',
+      'Sem diagnóstico médico: cada protocolo destaca quando acionar imediatamente a emergência (112 / 192).',
+      'لا يقدم تشخيصاً طبياً: نؤكد في كل قسم على الاتصال الفوري بالطوارئ.',
+      'कोई चिकित्सीय निदान नहीं: प्रत्येक अनुभाग में तुरंत आपातकालीन सेवा को कॉल करने का निर्देश है।',
+      'Не заменяет врача: в каждом разделе указано, когда необходимо срочно вызвать экстренную службу.',
+      '不作临床诊断声明，并在所有流程中明确提示立即拨打当地急救电话的指征。',
+      '医療診断を目的とせず、直ちに緊急通報（119/112等）すべき基準を明記。',
+    ),
+  ],
+};
+
+export interface PrivacySection {
+  heading: LocalizedText;
+  body: LocalizedText[];
+}
+
+export const PRIVACY_CONTENT: {
+  title: LocalizedText;
+  updated: LocalizedText;
+  sections: PrivacySection[];
+  optOutLinksLabel: LocalizedText;
+} = {
+  title: t10(
+    'Privacy Policy',
+    'Política de Privacidad',
+    'Politique de Confidentialité',
+    'Datenschutzerklärung',
+    'Política de Privacidade',
+    'سياسة الخصوصية',
+    'गोपनीयता नीति',
+    'Политика конфиденциальности',
+    '隐私政策',
+    'プライバシーポリシー',
+  ),
+  updated: t10(
+    'Last updated: December 2026',
+    'Última actualización: diciembre de 2026',
+    'Dernière mise à jour : décembre 2026',
+    'Zuletzt aktualisiert: Dezember 2026',
+    'Última atualização: dezembro de 2026',
+    'آخر تحديث: ديسمبر 2026',
+    'अंतिम अपडेट: दिसंबर 2026',
+    'Последнее обновление: декабрь 2026 г.',
+    '最后更新：2026年12月',
+    '最終更新日：2026年12月',
+  ),
+  optOutLinksLabel: t10(
+    'Advertising Opt-Out Resources',
+    'Enlaces para inhabilitar la publicidad personalizada',
+    'Liens de désactivation de la publicité personnalisée',
+    'Links zur Deaktivierung personalisierter Werbung',
+    'Links para desativar anúncios personalizados',
+    'روابط تعطيل الإعلانات المخصصة',
+    'वैयक्तिकृत विज्ञापन बंद करने के लिंक',
+    'Ссылки для отключения персонализированной рекламы',
+    '退出个性化广告的相关链接',
+    'パーソナライズド広告の無効化リンク',
+  ),
+  sections: [
+    {
+      heading: t10(
+        '1. Data Controller & Local-First Operation',
+        '1. Responsable del tratamiento y funcionamiento local',
+        '1. Responsable du traitement et fonctionnement local',
+        '1. Verantwortlicher und lokale Verarbeitung',
+        '1. Controlador de dados e funcionamento local',
+        '1. مسؤول المعالجة والتشغيل المحلي',
+        '1. डेटा नियंत्रक और स्थानीय संचालन',
+        '1. Оператор данных и локальная работа',
+        '1. 数据控制者与本地运行机制',
+        '1. 運営管理者およびローカル動作について',
+      ),
+      body: [
+        t10(
+          'This website (aidcue.bastelar.com, part of bastelar.com) is operated by Bastelar from Spain (EU). Contact email: contacto@bastelar.com.',
+          'Este sitio web (aidcue.bastelar.com, integrado en bastelar.com) está gestionado por Bastelar desde España (UE), con correo de contacto oficial contacto@bastelar.com.',
+          'Ce site (aidcue.bastelar.com, édité sur bastelar.com) est exploité par Bastelar depuis l’Espagne (UE). Contact : contacto@bastelar.com.',
+          'Diese Website (aidcue.bastelar.com, Teil von bastelar.com) wird von Bastelar in Spanien (EU) betrieben. Kontakt: contacto@bastelar.com.',
+          'Este site (aidcue.bastelar.com, parte de bastelar.com) é operado pela Bastelar a partir da Espanha (UE). E-mail de contato: contacto@bastelar.com.',
+          'يُدار هذا الموقع (aidcue.bastelar.com التابع لـ bastelar.com) من قبل Bastelar في إسبانيا (الاتحاد الأوروبي). البريد الإلكتروني: contacto@bastelar.com.',
+          'यह वेबसाइट (aidcue.bastelar.com, bastelar.com का हिस्सा) स्पेन (EU) से Bastelar द्वारा संचालित है। संपर्क ईमेल: contacto@bastelar.com।',
+          'Данный сайт (aidcue.bastelar.com, проект bastelar.com) управляется Bastelar из Испании (ЕС). Контактный адрес: contacto@bastelar.com.',
+          '本网站（aidcue.bastelar.com，隶属于 bastelar.com）由位于西班牙（欧盟）的 Bastelar 运营，官方联系邮箱：contacto@bastelar.com。',
+          '本サイト（aidcue.bastelar.com、bastelar.com 所属）はスペイン（EU）の Bastelar が運営しています。連絡先：contacto@bastelar.com。',
+        ),
+        t10(
+          'AidCue does not require registration or transmit your training scores, responder profiles, or JSON backups to external servers. Progress data is stored strictly locally in your browser using localStorage.',
+          'AidCue no solicita registro ni envía tus puntuaciones, perfiles de entrenamiento ni copias JSON a servidores externos. Todo tu progreso se guarda exclusivamente en el almacenamiento local (localStorage) de tu navegador.',
+          'AidCue ne nécessite aucune inscription et ne transmet ni vos scores ni vos profils à des serveurs externes : votre progression reste localement dans votre navigateur (localStorage).',
+          'AidCue erfordert keine Registrierung und übermittelt Ihre Lernstände, Profile oder JSON-Backups an keine externen Server. Alle Fortschritte verbleiben lokal im Browser (localStorage).',
+          'O AidCue não exige cadastro nem envia suas pontuações, perfis ou backups JSON para servidores externos; o progresso permanece localmente no navegador (localStorage).',
+          'لا يتطلب AidCue إنشاء حساب ولا يرسل نتائجك أو ملفات JSON الخاصة بك إلى خوادم خارجية؛ تُحفظ بيانات التقدم محلياً في متصفحك فقط.',
+          'AidCue के लिए पंजीकरण की आवश्यकता नहीं है और यह आपका प्रशिक्षण डेटा या JSON बैकअप बाहरी सर्वर पर नहीं भेजता; प्रगति केवल आपके ब्राउज़र के localStorage में सहेजी जाती है।',
+          'AidCue не требует регистрации и не передаёт ваши результаты или JSON-профили на внешние серверы: все данные хранятся локально в localStorage браузера.',
+          'AidCue 无需注册账号，也不会将您的练习成绩、本地档案或 JSON 备份上传至外部服务器；所有进度数据仅保存在您的浏览器本地存储（localStorage）中。',
+          'AidCueは会員登録を不要とし、学習スコアやプロフィール、JSONバックアップを外部サーバーへ送信しません。進捗データはすべてお使いのブラウザのlocalStorage内にのみ保存されます。',
+        ),
+      ],
+    },
+    {
+      heading: t10(
+        '2. Google AdSense & Third-Party Advertising Cookies',
+        '2. Cláusula específica de Google AdSense y cookies publicitarias de terceros',
+        '2. Google AdSense et cookies publicitaires tiers',
+        '2. Google AdSense und Werbe-Cookies von Drittanbietern',
+        '2. Cláusula específica do Google AdSense e cookies de publicidade',
+        '2. بند خاص بإعلانات Google AdSense وملفات تعريف ارتباط الطرف الثالث',
+        '2. Google AdSense और तृतीय-पक्ष विज्ञापन कुकीज़',
+        '2. Google AdSense и рекламные файлы cookie третьих сторон',
+        '2. Google AdSense 与第三方广告 Cookie 声明',
+        '2. Google AdSense および第三者配信広告の Cookie について',
+      ),
+      body: [
+        t10(
+          'Third-party vendors, including Google, use cookies (such as the DoubleClick cookie and Google advertising cookies) to serve ads based on a user’s prior visits to this website or other websites on the Internet.',
+          'Terceros proveedores, incluido Google, utilizan cookies (como la cookie de DoubleClick y las cookies publicitarias de Google) para mostrar anuncios basados en las visitas anteriores del usuario a este sitio web (aidcue.bastelar.com / bastelar.com) o a otros sitios web en Internet.',
+          'Des fournisseurs tiers, y compris Google, utilisent des cookies (notamment le cookie DoubleClick) pour diffuser des annonces en fonction des visites antérieures de l’utilisateur sur ce site ou sur d’autres sites web.',
+          'Drittanbieter, einschließlich Google, verwenden Cookies (wie das DoubleClick-Cookie), um Anzeigen auf Grundlage vorheriger Besuche eines Nutzers auf dieser Website oder auf anderen Websites zu schalten.',
+          'Fornecedores terceiros, incluindo o Google, usam cookies (como o cookie da DoubleClick) para veicular anúncios com base nas visitas anteriores do usuário a este site ou a outros sites na Internet.',
+          'يستخدم موردون خارجيون، بمن فيهم Google، ملفات تعريف الارتباط (مثل ملف تعريف ارتباط DoubleClick) لعرض إعلانات بناءً على زيارات المستخدم السابقة لهذا الموقع أو لمواقع ويب أخرى.',
+          'Google सहित तृतीय-पक्ष विक्रेता इस वेबसाइट या अन्य वेबसाइटों पर उपयोगकर्ता की पिछली विज़िट के आधार पर विज्ञापन दिखाने के लिए कुकीज़ (जैसे DoubleClick कुकी) का उपयोग करते हैं।',
+          'Сторонние поставщики, включая Google, используют файлы cookie (например, cookie DoubleClick) для показа рекламы на основе предыдущих посещений пользователем этого или других сайтов.',
+          '包括 Google 在内的第三方供应商会使用 Cookie（例如 DoubleClick Cookie 及 Google 广告 Cookie），根据用户此前对本网站或互联网上其他网站的访问记录投放广告。',
+          'Google を含む第三者配信事業者は、Cookie（DoubleClick Cookie 等）を使用して、ユーザーが本サイトや他のウェブサイトに過去にアクセスした際の情報に基づいて広告を配信します。',
+        ),
+        t10(
+          'Google’s use of advertising cookies enables it and its partners to serve ads to users based on their visit to this site and/or other sites on the Internet. Users within the European Economic Area (EEA) and the UK can manage or withdraw advertising consent at any time through our Cookie Preferences dialog.',
+          'El uso de cookies publicitarias por parte de Google permite tanto a Google como a sus socios mostrar anuncios basados en las visitas realizadas a este sitio o a otros sitios de Internet. Los usuarios situados en España y el Espacio Económico Europeo pueden aceptar, rechazar o configurar el consentimiento publicitario en cualquier momento desde el panel de configuración de cookies.',
+          'L’utilisation des cookies publicitaires par Google permet à Google et à ses partenaires de diffuser des annonces adaptées. Les utilisateurs de l’EEE peuvent modifier ou retirer leur consentement à tout moment via nos préférences de cookies.',
+          'Durch die Verwendung von Werbe-Cookies können Google und seine Partner Anzeigen basierend auf Besuchen auf dieser und anderen Websites schalten. Nutzer im EWR können ihre Einwilligung jederzeit über die Cookie-Einstellungen widerrufen.',
+          'O uso de cookies de publicidade permite ao Google e seus parceiros exibir anúncios com base em visitas a este e a outros sites. Usuários no Espaço Econômico Europeu podem gerenciar ou revogar o consentimento a qualquer momento.',
+          'يتيح استخدام Google لملفات تعريف ارتباط الإعلانات عرض إعلانات مخصصة؛ ويمكن للمستخدمين في المنطقة الاقتصادية الأوروبية تعديل أو سحب الموافقة في أي وقت عبر إعدادات ملفات الارتباط.',
+          'Google द्वारा विज्ञापन कुकीज़ के उपयोग से उसे और उसके भागीदारों को इस साइट और अन्य साइटों के आधार पर विज्ञापन दिखाने की सुविधा मिलती है। आप कुकी सेटिंग्स से कभी भी सहमति बदल सकते हैं।',
+          'Использование рекламных cookie позволяет Google и его партнёрам показывать релевантную рекламу. Пользователи в ЕЭЗ могут в любой момент отозвать или изменить согласие в настройках cookie.',
+          'Google 使用广告 Cookie 使其及其合作伙伴能够根据用户在本站及其他网站的访问情况展示广告。欧洲经济区用户可随时通过 Cookie 设置面板更改或撤回授权。',
+          'Google による広告 Cookie の使用により、Google およびパートナーは本サイトや他サイトへのアクセス情報に基づき広告を表示できます。EEA内のユーザーはCookie設定からいつでも同意を変更・撤回できます。',
+        ),
+        t10(
+          'You may opt out of personalized advertising by visiting Google Ads Settings (https://adssettings.google.com) or opt out of some third-party vendors’ use of cookies for personalized advertising by visiting aboutads.info (https://www.aboutads.info/choices/).',
+          'Puedes inhabilitar la publicidad personalizada visitando la Configuración de anuncios de Google (https://adssettings.google.com) o desactivar el uso de cookies para publicidad personalizada de determinados proveedores terceros en aboutads.info (https://www.aboutads.info/choices/).',
+          'Vous pouvez désactiver la publicité personnalisée via les Paramètres des annonces Google (https://adssettings.google.com) ou via aboutads.info (https://www.aboutads.info/choices/).',
+          'Sie können personalisierte Werbung in den Google-Anzeigeneinstellungen (https://adssettings.google.com) oder über aboutads.info (https://www.aboutads.info/choices/) deaktivieren.',
+          'Você pode desativar a publicidade personalizada em Configurações de anúncios do Google (https://adssettings.google.com) ou gerenciar cookies de terceiros em aboutads.info (https://www.aboutads.info/choices/).',
+          'يمكنك إيقاف الإعلانات المخصصة عبر زيارة إعدادات إعلانات Google (https://adssettings.google.com) أو عبر موقع aboutads.info (https://www.aboutads.info/choices/).',
+          'आप Google विज्ञापन सेटिंग्स (https://adssettings.google.com) पर जाकर वैयक्तिकृत विज्ञापन बंद कर सकते हैं या aboutads.info (https://www.aboutads.info/choices/) पर तृतीय-पक्ष कुकीज़ से ऑप्ट-आउट कर सकते हैं।',
+          'Вы можете отключить персонализированную рекламу в настройках рекламы Google (https://adssettings.google.com) или на сайте aboutads.info (https://www.aboutads.info/choices/).',
+          '您可以访问 Google 广告设置（https://adssettings.google.com）退出个性化广告，或访问 aboutads.info（https://www.aboutads.info/choices/）管理部分第三方广告 Cookie 偏好。',
+          'パーソナライズド広告は Google 広告設定（https://adssettings.google.com）から無効にできるほか、aboutads.info（https://www.aboutads.info/choices/）で一部事業者のCookie利用をオプトアウトできます。',
+        ),
+      ],
+    },
+    {
+      heading: t10(
+        '3. Affiliate Links & GDPR / RGPD Rights',
+        '3. Enlaces de afiliados y derechos del usuario (RGPD)',
+        '3. Liens d’affiliation et droits RGPD',
+        '3. Affiliate-Links und DSGVO-Rechte',
+        '3. Links de afiliados e direitos RGPD',
+        '3. روابط الشراكة وحقوق المستخدم (GDPR)',
+        '3. संबद्ध लिंक और उपयोगकर्ता अधिकार (GDPR)',
+        '3. Партнёрские ссылки и права пользователей (GDPR)',
+        '3. 联盟链接说明与用户隐私权利（GDPR）',
+        '3. アフィリエイトリンクおよび GDPR 上の権利',
+      ),
+      body: [
+        t10(
+          'Equipment references link to Amazon Spain (www.amazon.es) with affiliate identifier tag=bastelar-21 and rel="sponsored nofollow noopener". Visiting Amazon is subject to Amazon EU privacy policies.',
+          'Las recomendaciones de equipamiento enlazan con Amazon España (www.amazon.es) usando el identificador tag=bastelar-21 y atributos rel="sponsored nofollow noopener". Al acceder a Amazon aplican sus propias políticas de privacidad.',
+          'Les liens d’équipement pointent vers Amazon Espagne (www.amazon.es) avec l’identifiant tag=bastelar-21 et rel="sponsored nofollow noopener".',
+          'Produktempfehlungen verlinken auf Amazon Spanien (www.amazon.es) mit tag=bastelar-21 und rel="sponsored nofollow noopener".',
+          'As recomendações de equipamentos direcionam para a Amazon Espanha (www.amazon.es) com identificador tag=bastelar-21 e rel="sponsored nofollow noopener".',
+          'تشير روابط المعدات إلى أمازون إسبانيا (www.amazon.es) بالمعرّف tag=bastelar-21 وسمات rel="sponsored nofollow noopener".',
+          'उपकरण अनुशंसाएँ Amazon स्पेन (www.amazon.es) से tag=bastelar-21 के साथ जुड़ती हैं।',
+          'Рекомендации снаряжения ведут на Amazon Испания (www.amazon.es) с параметром tag=bastelar-21.',
+          '器材推荐链接指向亚马逊西班牙站（www.amazon.es），附带标识 tag=bastelar-21 与 rel="sponsored nofollow noopener"。',
+          '推奨用品リンクは Amazon スペイン（www.amazon.es）に tag=bastelar-21 および rel="sponsored nofollow noopener" を付与して遷移します。',
+        ),
+        t10(
+          'Under the EU GDPR and Spanish LOPDGDD, you may request access, rectification, erasure, restriction, or objection regarding any direct correspondence sent to contacto@bastelar.com, or file a complaint with the Spanish Data Protection Agency (AEPD).',
+          'De conformidad con el RGPD europeo y la LOPDGDD española, puedes ejercer tus derechos de acceso, rectificación, supresión, limitación, portabilidad u oposición respecto a cualquier consulta enviada por correo escribiendo a contacto@bastelar.com, así como presentar reclamación ante la Agencia Española de Protección de Datos (AEPD).',
+          'Conformément au RGPD, vous pouvez exercer vos droits d’accès, de rectification, d’effacement ou d’opposition en écrivant à contacto@bastelar.com.',
+          'Gemäß DSGVO können Sie Auskunft, Berichtigung, Löschung oder Widerspruch per E-Mail an contacto@bastelar.com geltend machen.',
+          'Nos termos do RGPD, você pode exercer seus direitos de acesso, retificação, eliminação ou oposição escrevendo para contacto@bastelar.com.',
+          'وفقاً للائحة GDPR، يمكنك ممارسة حقوق الوصول أو التصحيح أو الحذف أو الاعتراض عبر مراسلتنا على contacto@bastelar.com.',
+          'GDPR के अंतर्गत आप किसी भी डेटा संबंधी अनुरोध के लिए contacto@bastelar.com पर संपर्क कर सकते हैं।',
+          'В соответствии с GDPR вы можете направить запрос о доступе, изменении или удалении переписки на contacto@bastelar.com.',
+          '根据欧盟 GDPR 及西班牙 LOPDGDD 法规，您可随时致信 contacto@bastelar.com 行使查阅、更正、删除或反对权利。',
+          'EU GDPR に基づき、お問い合わせ内容に関する開示・訂正・削除等の請求は contacto@bastelar.com までご連絡いただけます。',
+        ),
+      ],
+    },
+  ],
+};
+
+export interface CookiesContent {
+  title: LocalizedText;
+  intro: LocalizedText;
+  manageBtnLabel: LocalizedText;
+  tableHeaders: {
+    name: LocalizedText;
+    provider: LocalizedText;
+    purpose: LocalizedText;
+    duration: LocalizedText;
+  };
+  rows: Array<{
+    name: string;
+    provider: LocalizedText;
+    purpose: LocalizedText;
+    duration: LocalizedText;
+  }>;
+  browserNotesHeading: LocalizedText;
+  browserNotesBody: LocalizedText;
+}
+
+export const COOKIES_CONTENT: CookiesContent = {
+  title: t10(
+    'Cookies & Consent Policy',
+    'Política de Cookies y Almacenamiento Local',
+    'Politique de Cookies et Stockage Local',
+    'Cookie-Richtlinie & Lokaler Speicher',
+    'Política de Cookies e Armazenamento Local',
+    'سياسة ملفات تعريف الارتباط والتخزين المحلي',
+    'कुकी और स्थानीय संग्रहण नीति',
+    'Политика Cookie и локального хранения',
+    'Cookie 与本地存储政策',
+    'Cookie およびローカルストレージポリシー',
+  ),
+  intro: t10(
+    'AidCue combines strictly necessary browser storage (to remember your selected language, cookie consent choice, and optional local training profiles) with GDPR / IAB TCF v2.2-compatible consent controls for advertising cookies (such as Google AdSense / DoubleClick) when enabled.',
+    'AidCue utiliza almacenamiento técnico estrictamente necesario en el navegador (para recordar tu idioma, tu elección de consentimiento y tus perfiles locales de estudio) junto con controles de consentimiento RGPD compatibles con el marco IAB TCF v2.2 para cookies publicitarias (como Google AdSense / DoubleClick) cuando estén activas.',
+    'AidCue utilise un stockage technique strictement nécessaire (langue, choix de consentement, profils locaux) ainsi qu’un contrôle du consentement RGPD compatible IAB TCF v2.2 pour les cookies publicitaires éventuels (Google AdSense / DoubleClick).',
+    'AidCue nutzt technisch notwendigen Browserspeicher (Sprache, Einwilligungsstatus, lokale Lernprofile) sowie DSGVO-/TCF-v2.2-konforme Einwilligungskontrollen für etwaige Werbe-Cookies (z. B. Google AdSense / DoubleClick).',
+    'O AidCue utiliza armazenamento técnico estritamente necessário (idioma, consentimento e perfis locais) além de controle de consentimento RGPD compatível com o padrão IAB TCF v2.2 para cookies publicitários (como Google AdSense / DoubleClick).',
+    'يستخدم AidCue تخزيناً تقنياً ضرورياً في المتصفح (اللغة، حالة الموافقة، الملفات المحلية) مع ضوابط موافقة متوافقة مع GDPR / IAB TCF v2.2 لملفات الإعلانات عند تفعيلها.',
+    'AidCue आवश्यक तकनीकी ब्राउज़र स्टोरेज (भाषा, सहमति स्थिति, स्थानीय प्रोफ़ाइल) के साथ Google AdSense जैसी विज्ञापन कुकीज़ के लिए GDPR / TCF v2.2 सहमति नियंत्रण का उपयोग करता है।',
+    'AidCue использует технически необходимое локальное хранилище (язык, статус согласия, локальные профили) и механизм согласия GDPR / TCF v2.2 для рекламных cookie (Google AdSense / DoubleClick).',
+    'AidCue 使用严格必要的技术型浏览器存储（保存语言偏好、同意状态及本地练习档案），并在启用广告时提供符合 GDPR 与 IAB TCF v2.2 框架的同意管理控制。',
+    'AidCueは言語・同意状態・ローカル学習プロファイルを保持する技術的に必須のストレージと、広告Cookie（Google AdSense / DoubleClick等）向けのGDPR / IAB TCF v2.2準拠の同意管理を使用します。',
+  ),
+  manageBtnLabel: t10(
+    'Open Cookie & Consent Preferences',
+    'Abrir panel de configuración de cookies',
+    'Ouvrir les préférences de cookies',
+    'Cookie-Einstellungen öffnen',
+    'Abrir configurações de cookies',
+    'فتح تفضيلات ملفات الارتباط',
+    'कुकी प्राथमिकताएं खोलें',
+    'Открыть настройки Cookie',
+    '打开 Cookie 与同意偏好设置',
+    'Cookie と同意設定を開く',
+  ),
+  tableHeaders: {
+    name: t10('Identifier', 'Nombre / Clave', 'Identifiant', 'Schlüssel / Name', 'Identificador', 'المعرّف', 'नाम / कुंजी', 'Идентификатор', '名称 / 键名', '名称 / キー'),
+    provider: t10('Type / Origin', 'Tipo / Proveedor', 'Type / Origine', 'Typ / Anbieter', 'Tipo / Origem', 'النوع / المصدر', 'प्रकार / स्रोत', 'Тип / Источник', '类型 / 来源', '種別 / 提供元'),
+    purpose: t10('Purpose', 'Finalidad', 'Finalité', 'Zweck', 'Finalidade', 'الغرض', 'उद्देश्य', 'Назначение', '用途说明', '利用目的'),
+    duration: t10('Retention', 'Duración', 'Durée', 'Speicherdauer', 'Duração', 'المدة', 'अवधि', 'Срок', '保留期限', '保存期間'),
+  },
+  rows: [
+    {
+      name: 'aidcue_consent_v1',
+      provider: t10('Technical (First-Party)', 'Técnica propia (localStorage)', 'Technique (Première partie)', 'Technisch erforderlich', 'Técnico próprio', 'تقني ضروري', 'तकनीकी आवश्यक', 'Технический (собственный)', '必要技术存储', '必須技術ストレージ'),
+      purpose: t10(
+        'Stores your GDPR / TCF consent decision (essential vs. advertising preferences).',
+        'Guarda tu decisión de consentimiento RGPD (solo esenciales o con publicidad/medición).',
+        'Enregistre votre choix de consentement RGPD.',
+        'Speichert Ihre DSGVO-Einwilligungsentscheidung.',
+        'Armazena sua decisão de consentimento RGPD.',
+        'يحفظ قرار الموافقة وفق اللائحة الأوروبية GDPR.',
+        'आपकी GDPR सहमति प्राथमिकता सहेजता है।',
+        'Сохраняет ваш выбор согласия GDPR.',
+        '记录您的 GDPR 同意选择（仅必要或允许广告）。',
+        'GDPR 同意設定の選択内容を保存します。',
+      ),
+      duration: t10('Until changed / cleared', 'Hasta revocación', 'Jusqu’à modification', 'Bis Widerruf', 'Até alteração', 'حتى التعديل', 'हटाने तक', 'До отзыва', '直至更改或清除', '変更または削除まで'),
+    },
+    {
+      name: 'aidcue_selected_lang',
+      provider: t10('Technical (First-Party)', 'Técnica propia (localStorage)', 'Technique (Première partie)', 'Technisch erforderlich', 'Técnico próprio', 'تقني ضروري', 'तकनीकी आवश्यक', 'Технический (собственный)', '必要技术存储', '必須技術ストレージ'),
+      purpose: t10(
+        'Remembers your chosen interface language among the 10 supported languages.',
+        'Recuerda el idioma seleccionado entre los 10 idiomas disponibles.',
+        'Mémorise la langue d’interface sélectionnée.',
+        'Speichert die gewählte Oberflächensprache.',
+        'Memoriza o idioma selecionado na interface.',
+        'يتذكر لغة الواجهة المختارة.',
+        'चुनी हुई इंटरफ़ेस भाषा याद रखता है।',
+        'Запоминает выбранный язык интерфейса.',
+        '记住您选择的界面语言偏好。',
+        '選択された表示言語を記憶します。',
+      ),
+      duration: t10('Persistent (Local)', 'Persistente (local)', 'Persistant (local)', 'Dauerhaft lokal', 'Persistente (local)', 'محلي دائم', 'स्थायी (स्थानीय)', 'Постоянно локально', '本地长期保存', 'ローカル永続'),
+    },
+    {
+      name: 'aidcue_profiles_v1',
+      provider: t10('Functional (First-Party)', 'Funcional propia (localStorage)', 'Fonctionnelle (Première partie)', 'Funktional (Lokal)', 'Funcional próprio', 'وظيفي محلي', 'कार्यात्मक (स्थानीय)', 'Функциональный (локально)', '本地功能存储', '機能ストレージ'),
+      purpose: t10(
+        'Stores local practice profiles, XP, mistake clinic review items, and badges on your device.',
+        'Guarda localmente tus perfiles de práctica, XP, clínica de fallos e insignias sin enviarlos a ningún servidor.',
+        'Stocke localement vos profils d’entraînement, XP et badges sans transfert serveur.',
+        'Speichert lokale Übungsprofile, XP und Abzeichen ausschließlich auf Ihrem Gerät.',
+        'Armazena localmente perfis de treino, XP e conquistas no seu dispositivo.',
+        'يحفظ ملفات التدريب والنقاط والأوسمة محلياً على جهازك فقط.',
+        'आपके डिवाइस पर स्थानीय अभ्यास प्रोफ़ाइल और प्रगति सहेजता है।',
+        'Хранит локальные профили обучения, XP и статистику на устройстве.',
+        '仅在本地保存练习档案、经验值、错题记录与徽章。',
+        '学習プロフィール・XP・復習履歴を端末内にのみ保存します。',
+      ),
+      duration: t10('Until deleted or exported', 'Hasta borrado manual', 'Jusqu’à suppression', 'Bis zur Löschung', 'Até exclusão', 'حتى الحذف', 'हटाने तक', 'До удаления', '直至手动删除', '削除されるまで'),
+    },
+    {
+      name: 'IDE / __gads / __gpi (DoubleClick / Google)',
+      provider: t10('Advertising (Third-Party — Google)', 'Publicidad (Terceros — Google AdSense)', 'Publicité (Tiers — Google)', 'Werbung (Drittanbieter — Google)', 'Publicidade (Terceiros — Google)', 'إعلانية (طرف ثالث — Google)', 'विज्ञापन (तृतीय पक्ष — Google)', 'Рекламные (Google AdSense)', '第三方广告（Google AdSense）', '広告（第三者 — Google AdSense）'),
+      purpose: t10(
+        'Used by Google AdSense only after consent to display personalized or frequency-capped ads.',
+        'Utilizadas por Google AdSense únicamente con consentimiento válido para mostrar anuncios personalizados o limitar su frecuencia.',
+        'Utilisés par Google AdSense après consentement pour l’affichage et la limitation de fréquence des annonces.',
+        'Von Google AdSense nach Einwilligung zur Anzeigenauslieferung und Frequenzbegrenzung genutzt.',
+        'Usados pelo Google AdSense após consentimento para exibição e limitação de frequência de anúncios.',
+        'تُستخدم بواسطة Google AdSense بعد الموافقة لعرض الإعلانات وضبط تكرارها.',
+        'सहमति के बाद Google AdSense द्वारा विज्ञापन दिखाने के लिए उपयोग की जाती हैं।',
+        'Используются Google AdSense после согласия для показа и ограничения частоты рекламы.',
+        '仅在获得同意后由 Google AdSense 使用，用于展示广告及控制频次。',
+        '同意取得後に Google AdSense によって広告配信および表示頻度制御のため使用されます。',
+      ),
+      duration: t10('Up to 13 months (per Google policy)', 'Hasta 13 meses (según Google)', 'Jusqu’à 13 mois', 'Bis zu 13 Monate', 'Até 13 meses', 'حتى 13 شهراً', '13 महीने तक', 'До 13 месяцев', '最长13个月（依 Google 政策）', '最大13か月（Google規定）'),
+    },
+  ],
+  browserNotesHeading: t10(
+    'Managing Cookies in Your Browser',
+    'Cómo gestionar o eliminar cookies en tu navegador',
+    'Gérer les cookies dans votre navigateur',
+    'Cookies im Browser verwalten',
+    'Gerenciar cookies no seu navegador',
+    'إدارة ملفات تعريف الارتباط في متصفحك',
+    'अपने ब्राउज़र में कुकीज़ प्रबंधित करना',
+    'Управление cookie в браузере',
+    '如何在浏览器中管理或清除 Cookie',
+    'ブラウザでの Cookie 管理方法',
+  ),
+  browserNotesBody: t10(
+    'You can configure, block, or delete cookies and site storage at any time from your browser settings (Chrome, Firefox, Safari, Edge) or use our Cookie Preferences button above to change your consent choice on AidCue.',
+    'Puedes permitir, bloquear o eliminar las cookies y el almacenamiento local en cualquier momento desde los ajustes de privacidad de tu navegador (Chrome, Firefox, Safari o Edge), además de modificar tu preferencia en AidCue mediante el botón superior o el enlace del pie de página.',
+    'Vous pouvez bloquer ou supprimer les cookies à tout moment depuis les paramètres de votre navigateur ou modifier votre choix via le bouton ci-dessus.',
+    'Sie können Cookies jederzeit in den Einstellungen Ihres Browsers blockieren oder löschen oder Ihre Auswahl über den Button oben anpassen.',
+    'Você pode bloquear ou excluir cookies a qualquer momento nas configurações do navegador ou atualizar sua escolha pelo botão acima.',
+    'يمكنك حظر أو حذف ملفات تعريف الارتباط في أي وقت من إعدادات المتصفح أو تعديل تفضيلك عبر الزر أعلاه.',
+    'आप अपने ब्राउज़र की गोपनीयता सेटिंग्स से या ऊपर दिए गए बटन से कभी भी कुकीज़ नियंत्रित या हटा सकते हैं।',
+    'Вы можете заблокировать или удалить cookie в настройках браузера или изменить выбор с помощью кнопки выше.',
+    '您随时可以在浏览器隐私设置中禁用或清除 Cookie 与本地存储，或点击上方“打开 Cookie 与同意偏好设置”按钮重新选择。',
+    'お使いのブラウザのプライバシー設定からいつでもCookieを管理・削除できるほか、上の設定ボタンからいつでも同意内容を変更できます。',
+  ),
+};
+
+export interface LegalNoticeContent {
+  title: LocalizedText;
+  identityHeading: LocalizedText;
+  fields: Array<{label: LocalizedText; value: LocalizedText}>;
+  sections: PrivacySection[];
+}
+
+export const LEGAL_NOTICE_CONTENT: LegalNoticeContent = {
+  title: t10(
+    'Legal Notice & Operator Identity',
+    'Aviso Legal e Identidad del Responsable',
+    'Mentions Légales & Éditeur',
+    'Impressum & Rechtliche Hinweise',
+    'Aviso Legal e Identidade do Responsável',
+    'الإشعار القانوني وهوية المسؤول',
+    'कानूनी सूचना और संचालक पहचान',
+    'Правовая информация и владелец',
+    '法律声明与运营主体信息',
+    '法的表記・運営者情報',
+  ),
+  identityHeading: t10(
+    'Website Owner Identification (LSSI-CE / EU)',
+    'Identificación del titular responsable (LSSI-CE)',
+    'Identification de l’éditeur (LSSI-CE / UE)',
+    'Angaben zum Betreiber (LSSI-CE / EU)',
+    'Identificação do responsável (LSSI-CE / UE)',
+    'بيانات الجهة المسؤولة عن الموقع',
+    'वेबसाइट संचालक पहचान विवरण',
+    'Сведения о владельце ресурса',
+    '网站运营主体标识（欧盟 / 西班牙 LSSI-CE）',
+    '運営者情報（スペイン LSSI-CE / EU 準拠）',
+  ),
+  fields: [
+    {
+      label: t10('Owner / Publisher', 'Titular / Responsable', 'Éditeur', 'Betreiber / Inhaber', 'Responsável', 'المسؤول / الناشر', 'स्वामी / प्रकाशक', 'Владелец / Издатель', '运营主体 / 发布方', '運営主体'),
+      value: t10(
+        'Bastelar (Independent Digital & Educational Project)',
+        'Bastelar (Proyecto editorial y educativo independiente)',
+        'Bastelar (Projet éditorial et éducatif indépendant)',
+        'Bastelar (Unabhängiges digitales Bildungsprojekt)',
+        'Bastelar (Projeto editorial e educativo independente)',
+        'Bastelar (مشروع رقمي وتعليمي مستقل)',
+        'Bastelar (स्वतंत्र डिजिटल एवं शैक्षिक परियोजना)',
+        'Bastelar (Независимый цифровой образовательный проект)',
+        'Bastelar（独立数字与教育工具项目）',
+        'Bastelar（独立系デジタル教育プロジェクト）',
+      ),
+    },
+    {
+      label: t10('Main Domain & App', 'Dominio y subdominio', 'Domaine et sous-domaine', 'Domain & Anwendung', 'Domínio e subdomínio', 'النطاق الرئيسي والتطبيق', 'मुख्य डोमेन और ऐप', 'Домен и приложение', '主域名与子域名应用', 'ドメインおよびサービス'),
+      value: t10(
+        'bastelar.com · aidcue.bastelar.com',
+        'bastelar.com · aidcue.bastelar.com',
+        'bastelar.com · aidcue.bastelar.com',
+        'bastelar.com · aidcue.bastelar.com',
+        'bastelar.com · aidcue.bastelar.com',
+        'bastelar.com · aidcue.bastelar.com',
+        'bastelar.com · aidcue.bastelar.com',
+        'bastelar.com · aidcue.bastelar.com',
+        'bastelar.com · aidcue.bastelar.com',
+        'bastelar.com · aidcue.bastelar.com',
+    ),
+    },
+    {
+      label: t10('Location / Jurisdiction', 'Domicilio / Jurisdicción', 'Localisation / Juridiction', 'Standort / Gerichtsstand', 'Localização / Jurisdição', 'الموقع / الاختصاص', 'स्थान / क्षेत्राधिकार', 'Местоположение / Юрисдикция', '所在地 / 管辖法域', '所在地 / 準拠法域'),
+      value: t10(
+        'Madrid, Spain (European Union). Full legal/tax details available for formal legal notices upon request via email.',
+        'Madrid, España (Unión Europea). Actividad divulgativa y educativa gratuita; datos fiscales completos (NIF) disponibles para notificaciones legales formales previa solicitud por correo.',
+        'Madrid, Espagne (Union européenne). Activité éducative gratuite ; informations fiscales complètes disponibles sur demande légale par e-mail.',
+        'Madrid, Spanien (Europäische Union). Kostenloses Bildungsangebot; vollständige steuerliche Angaben für formelle Rechtsanfragen per E-Mail erhältlich.',
+        'Madri, Espanha (União Europeia). Atividade educativa gratuita; dados fiscais completos disponíveis para notificações legais formais mediante solicitação por e-mail.',
+        'مدريد، إسبانيا (الاتحاد الأوروبي). نشاط تعليمي مجاني؛ تتوفر البيانات القانونية الكاملة عند الطلب الرسمي عبر البريد الإلكتروني.',
+        'मैड्रिड, स्पेन (यूरोपीय संघ)। निःशुल्क शैक्षिक गतिविधि; औपचारिक कानूनी सूचनाओं हेतु पूर्ण विवरण ईमेल पर उपलब्ध।',
+        'Мадрид, Испания (Европейский союз). Бесплатный образовательный проект; полные реквизиты предоставляются по официальному запросу на e-mail.',
+        '西班牙马德里（欧盟）。免费公益性质教育工具；正式法律文书所需的完整税务识别信息可通过官方邮箱申请获取。',
+        'スペイン・マドリード（EU）。無償の教育情報プロジェクト。正式な法的手続きに必要な詳細情報はメールにて開示請求可能です。',
+      ),
+    },
+    {
+      label: t10('Official Contact Email', 'Correo electrónico oficial', 'E-mail officiel', 'Offizielle Kontakt-E-Mail', 'E-mail oficial de contato', 'البريد الإلكتروني الرسمي', 'आधिकारिक संपर्क ईमेल', 'Официальный e-mail', '官方联系邮箱', '公式連絡先メール'),
+      value: t10(
+        'contacto@bastelar.com',
+        'contacto@bastelar.com',
+        'contacto@bastelar.com',
+        'contacto@bastelar.com',
+        'contacto@bastelar.com',
+        'contacto@bastelar.com',
+        'contacto@bastelar.com',
+        'contacto@bastelar.com',
+        'contacto@bastelar.com',
+        'contacto@bastelar.com',
+      ),
+    },
+  ],
+  sections: [
+    {
+      heading: t10(
+        'Purpose & Educational Liability Disclaimer',
+        'Objeto y exención de responsabilidad médica',
+        'Objet et clause de non-responsabilité médicale',
+        'Zweck und medizinischer Haftungsausschluss',
+        'Objeto e isenção de responsabilidade médica',
+        'الغرض وإخلاء المسؤولية الطبية',
+        'उद्देश्य और चिकित्सा दायित्व अस्वीकरण',
+        'Назначение и медицинская оговорка',
+        '服务性质与医疗免责声明',
+        '本サービスの目的および医療上の免責事項',
+      ),
+      body: [
+        t10(
+          'AidCue provides interactive first-aid protocol visualizations and educational study drills. Nothing on this site constitutes clinical advice, medical diagnosis, or certified emergency training. In any real emergency, immediately call 112 (EU) or your local emergency telephone number.',
+          'AidCue ofrece visualizaciones interactivas de protocolos de primeros auxilios y ejercicios de estudio. El contenido tiene carácter estrictamente formativo e informativo, no constituye asesoramiento médico ni diagnóstico clínico y no sustituye a un curso práctico certificado. Ante cualquier emergencia real, llama de inmediato al 112 o a tu teléfono local de emergencias.',
+          'AidCue propose des visualisations éducatives de secourisme. En cas d’urgence réelle, appelez immédiatement le 112 ou votre numéro d’urgence local.',
+          'AidCue bietet rein didaktische Erste-Hilfe-Übungen und ersetzt weder einen zertifizierten Kurs noch ärztliche Hilfe. Im Notfall sofort 112 wählen.',
+          'O AidCue oferece visualizações educativas de primeiros socorros e não substitui treinamento certificado ou atendimento médico. Em emergência real, ligue imediatamente para o serviço de emergência local.',
+          'يقدم AidCue محاكاة تعليمية فقط ولا يغني عن التدريب المعتمد أو الرعاية الطبية. في الطوارئ الحقيقية اتصل برقم الطوارئ فوراً.',
+          'AidCue केवल शैक्षिक अभ्यास प्रदान करता है। वास्तविक आपातकाल में तुरंत स्थानीय आपातकालीन नंबर (जैसे 112) पर कॉल करें।',
+          'AidCue носит исключительно учебный характер и не заменяет очные курсы или помощь врача. В реальной ЧС немедленно звоните по номеру экстренных служб.',
+          'AidCue 仅提供急救流程的交互式教学演示，不构成医疗诊断或认证培训替代。遇真实紧急情况请立即拨打当地急救电话（如 112 / 120 / 911）。',
+          'AidCueは教育目的の学習シミュレーターであり、認定講習や医療行為の代替にはなりません。実際の緊急時は直ちに地域の緊急通報番号へ連絡してください。',
+        ),
+      ],
+    },
+    {
+      heading: t10(
+        'Intellectual Property & Governing Law',
+        'Propiedad intelectual y legislación aplicable',
+        'Propriété intellectuelle et droit applicable',
+        'Urheberrecht und anwendbares Recht',
+        'Propriedade intelectual e legislação aplicável',
+        'الملكية الفكرية والقانون المعمول به',
+        'बौद्धिक संपदा और लागू कानून',
+        'Интеллектуальная собственность и право',
+        '知识产权与适用法律',
+        '知的財産権および準拠法',
+      ),
+      body: [
+        t10(
+          'All source code, SVG illustrations, translated copy, and interactive scenarios on aidcue.bastelar.com belong to Bastelar or are used legitimately. Usage is governed by Spanish law (LSSI-CE) and applicable European Union regulations.',
+          'El código fuente, las ilustraciones vectoriales SVG, los textos editoriales y los escenarios interactivos de aidcue.bastelar.com pertenecen a Bastelar. El acceso y uso del portal se rigen por la legislación española vigente (Ley 34/2002 LSSI-CE y normativa europea aplicable).',
+          'Les textes, illustrations SVG et scénarios appartiennent à Bastelar et sont régis par le droit espagnol (LSSI-CE) et européen.',
+          'Texte, SVG-Grafiken und Szenarien unterliegen dem Urheberrecht von Bastelar sowie spanischem und europäischem Recht.',
+          'Os textos, ilustrações SVG e cenários pertencem à Bastelar e são regidos pela legislação espanhola (LSSI-CE) e normas europeias aplicáveis.',
+          'تخضع النصوص والرسوم والبرمجيات لحقوق Bastelar وتُطبق عليها القوانين الإسبانية والأوروبية المعمول بها.',
+          'सभी पाठ, SVG चित्र और परिदृश्य Bastelar के स्वामित्व में हैं और स्पेन व यूरोपीय संघ के कानूनों द्वारा शासित हैं।',
+          'Тексты, SVG-иллюстрации и сценарии принадлежат Bastelar и регулируются законодательством Испании и ЕС.',
+          '本站所有源码、SVG 矢量图解及多语言原创教程版权归 Bastelar 所有，受西班牙（LSSI-CE）及欧盟适用法律法规管辖。',
+          '本サイトのソースコード、SVG図解、教材テキストの権利は Bastelar に帰属し、スペイン法（LSSI-CE）および欧州連合法に準拠します。',
+        ),
+      ],
+    },
+  ],
+};
+
+export interface ContactContent {
+  title: LocalizedText;
+  intro: LocalizedText;
+  reasonsHeading: LocalizedText;
+  reasons: LocalizedText[];
+  directEmailLabel: LocalizedText;
+  formHeading: LocalizedText;
+  nameLabel: LocalizedText;
+  emailLabel: LocalizedText;
+  topicLabel: LocalizedText;
+  topics: Array<{id: string; label: LocalizedText}>;
+  messageLabel: LocalizedText;
+  consentLabel: LocalizedText;
+  submitBtn: LocalizedText;
+  copyBtn: LocalizedText;
+  copiedNotice: LocalizedText;
+  sentNotice: LocalizedText;
+  validationNotice: LocalizedText;
+}
+
+export const CONTACT_CONTENT: ContactContent = {
+  title: t10(
+    'Contact Bastelar / AidCue',
+    'Contacto — Bastelar y AidCue',
+    'Contacter Bastelar / AidCue',
+    'Kontakt — Bastelar / AidCue',
+    'Contato — Bastelar / AidCue',
+    'اتصل بنا — Bastelar و AidCue',
+    'संपर्क — Bastelar / AidCue',
+    'Контакты — Bastelar / AidCue',
+    '联系 Bastelar / AidCue',
+    'お問い合わせ — Bastelar / AidCue',
+  ),
+  intro: t10(
+    'Have a question about AidCue, found a translation or protocol nuance to improve, or want to exercise your privacy rights? Reach us directly via email or prepare a structured inquiry below.',
+    '¿Tienes dudas sobre el funcionamiento de AidCue, quieres sugerir mejoras en algún protocolo o traducción, o necesitas ejercer tus derechos de privacidad? Escríbenos directamente a nuestro correo oficial o utiliza el formulario de contacto.',
+    'Vous avez une question technique, une suggestion pédagogique ou une demande liée à vos droits RGPD ? Utilisez l’adresse officielle ou le formulaire ci-dessous.',
+    'Haben Sie Fragen zur Anwendung, Verbesserungsvorschläge zu einem Protokoll oder ein Datenschutzanliegen? Nutzen Sie unsere offizielle E-Mail-Adresse oder das Kontaktformular.',
+    'Tem dúvidas técnicas, sugestões de melhoria para algum protocolo ou solicitação de privacidade? Escreva para nosso e-mail oficial ou utilize o formulário abaixo.',
+    'هل لديك استفسار تقني أو اقتراح لتحسين المحتوى أو طلب متعلق بخصوصية البيانات؟ راسلنا عبر البريد الرسمي أو استخدم النموذج أدناه.',
+    'क्या आपके पास AidCue के बारे में कोई प्रश्न, सुधार सुझाव या गोपनीयता अधिकार अनुरोध है? नीचे दिए गए फॉर्म या आधिकारिक ईमेल से संपर्क करें।',
+    'Есть вопрос о работе AidCue, предложение по улучшению материалов или запрос по правам GDPR? Напишите на официальную почту или воспользуйтесь формой ниже.',
+    '如果您对 AidCue 功能有疑问、发现内容或翻译改进建议，或希望行使隐私权利，请通过官方邮箱或下方表单与我们联系。',
+    'AidCueの機能に関するご質問、教材内容・翻訳の改善提案、プライバシー権利に関するご請求は、公式メールまたは下記フォームよりご連絡ください。',
+  ),
+  reasonsHeading: t10(
+    'What You Can Write About',
+    'Motivos por los que puedes escribirnos',
+    'Objets de contact pris en charge',
+    'Wofür Sie uns schreiben können',
+    'Assuntos que atendemos',
+    'الموضوعات التي يمكنك مراسلتنا بشأنها',
+    'आप किन विषयों पर संपर्क कर सकते हैं',
+    'По каким вопросам можно обратиться',
+    '您可以联系的事项范围',
+    'お問い合わせいただける内容',
+  ),
+  reasons: [
+    t10(
+      'Technical support, accessibility feedback, or browser compatibility issues.',
+      'Soporte técnico, accesibilidad o incidencias de visualización en navegadores.',
+      'Support technique, accessibilité ou compatibilité navigateur.',
+      'Technischer Support, Barrierefreiheit oder Browser-Darstellungsfehler.',
+      'Suporte técnico, acessibilidade ou problemas de exibição no navegador.',
+      'الدعم الفني أو مشكلات التوافق وإمكانية الوصول.',
+      'तकनीकी सहायता, सुगम्यता या ब्राउज़र संबंधी समस्याएं।',
+      'Техническая поддержка и совместимость с браузерами.',
+      '技术支持、无障碍访问反馈或浏览器兼容问题。',
+      '技術サポート・アクセシビリティ・ブラウザ表示不具合の報告。',
+    ),
+    t10(
+      'Content suggestions, errata reports, or wording improvements in any of our 10 languages.',
+      'Sugerencias didácticas, corrección de erratas o mejoras de traducción en los 10 idiomas.',
+      'Suggestions pédagogiques, signalement d’erreurs ou améliorations de traduction.',
+      'Inhaltliche Anregungen, Fehlerhinweise oder Übersetzungskorrekturen.',
+      'Sugestões educativas, correção de erratas ou melhorias de tradução.',
+      'مقترحات المحتوى التعليمي أو تصحيح الأخطاء والترجمات.',
+      '10 भाषाओं में सामग्री सुझाव या अनुवाद सुधार।',
+      'Предложения по материалам, исправление опечаток и переводов.',
+      '10种语言版本的急救教学建议、勘误或翻译优化。',
+      '10言語の教材内容に関するご提案・誤記や翻訳の改善連絡。',
+    ),
+    t10(
+      'Privacy requests, GDPR/RGPD rights, legal notices, or advertising inquiries.',
+      'Ejercicio de derechos de privacidad (RGPD), notificaciones legales o consultas sobre anuncios.',
+      'Demandes RGPD, notifications légales ou questions sur la publicité.',
+      'Datenschutzanfragen (DSGVO), rechtliche Hinweise oder Werbeanfragen.',
+      'Solicitações de privacidade (RGPD), avisos legais ou dúvidas sobre anúncios.',
+      'طلبات الخصوصية (GDPR) أو الإشعارات القانونية.',
+      'गोपनीयता अधिकार अनुरोध (GDPR) या कानूनी सूचनाएं।',
+      'Запросы по правам GDPR, правовые уведомления и вопросы рекламы.',
+      '隐私权利请求（GDPR）、法律通知或广告合作咨询。',
+      'GDPR 権利請求・法的通知・広告掲載に関するお問い合わせ。',
+    ),
+  ],
+  directEmailLabel: t10(
+    'Direct Official Email',
+    'Correo electrónico directo',
+    'Adresse e-mail directe',
+    'Direkte E-Mail-Adresse',
+    'E-mail direto oficial',
+    'البريد الإلكتروني المباشر',
+    'सीधा आधिकारिक ईमेल',
+    'Прямой официальный e-mail',
+    '官方直连邮箱',
+    '公式メールアドレス',
+  ),
+  formHeading: t10(
+    'Send a Message',
+    'Enviar consulta',
+    'Envoyer un message',
+    'Nachricht senden',
+    'Enviar mensagem',
+    'إرسال رسالة',
+    'संदेश भेजें',
+    'Отправить сообщение',
+    '发送联系消息',
+    'お問い合わせフォーム',
+  ),
+  nameLabel: t10('Your Name', 'Tu nombre', 'Votre nom', 'Ihr Name', 'Seu nome', 'الاسم', 'आपका नाम', 'Ваше имя', '您的称呼', 'お名前'),
+  emailLabel: t10('Your Email', 'Tu correo electrónico', 'Votre e-mail', 'Ihre E-Mail', 'Seu e-mail', 'بريدك الإلكتروني', 'आपका ईमेल', 'Ваш e-mail', '您的邮箱', 'メールアドレス'),
+  topicLabel: t10('Topic', 'Motivo de contacto', 'Sujeto / Motif', 'Betreff', 'Assunto', 'الموضوع', 'विषय', 'Тема обращения', '联系主题', 'お問い合わせ種別'),
+  topics: [
+    {
+      id: 'support',
+      label: t10('Technical Support', 'Soporte técnico', 'Support technique', 'Technischer Support', 'Suporte técnico', 'دعم فني', 'तकनीकी सहायता', 'Техническая поддержка', '技术支持', '技術サポート'),
+    },
+    {
+      id: 'suggestion',
+      label: t10('Protocol / Translation Suggestion', 'Sugerencia o mejora de contenido', 'Suggestion de contenu', 'Inhaltsvorschlag', 'Sugestão de conteúdo', 'اقتراح محتوى', 'सामग्री सुझाव', 'Предложение по контенту', '内容或翻译建议', '教材・翻訳の改善提案'),
+    },
+    {
+      id: 'privacy',
+      label: t10('Privacy & GDPR Rights', 'Privacidad y derechos RGPD', 'Confidentialité & RGPD', 'Datenschutz & DSGVO', 'Privacidade e RGPD', 'الخصوصية وحقوق GDPR', 'गोपनीयता और GDPR अधिकार', 'Конфиденциальность и GDPR', '隐私与 GDPR 权利', 'プライバシー・GDPR請求'),
+    },
+    {
+      id: 'legal',
+      label: t10('Legal Notice / Other', 'Aviso legal / Otros', 'Mentions légales / Autre', 'Rechtliches / Sonstiges', 'Aviso legal / Outros', 'إشعار قانوني / أخرى', 'कानूनी / अन्य', 'Правовой вопрос / Другое', '法律声明 / 其他', '法務・その他'),
+    },
+  ],
+  messageLabel: t10('Message', 'Mensaje', 'Message', 'Nachricht', 'Mensagem', 'الرسالة', 'संदेश', 'Сообщение', '留言内容', 'お問い合わせ内容'),
+  consentLabel: t10(
+    'I have read the Privacy Policy and understand this message opens my email client to contact contacto@bastelar.com.',
+    'He leído la Política de Privacidad y entiendo que este envío prepara un correo hacia contacto@bastelar.com para atender mi consulta.',
+    'J’ai lu la Politique de Confidentialité et j’accepte l’envoi vers contacto@bastelar.com.',
+    'Ich habe die Datenschutzerklärung gelesen und bin mit der Übermittlung an contacto@bastelar.com einverstanden.',
+    'Li a Política de Privacidade e concordo em enviar esta consulta para contacto@bastelar.com.',
+    'قرأت سياسة الخصوصية وأوافق على إرسال الاستفسار إلى contacto@bastelar.com.',
+    'मैंने गोपनीयता नीति पढ़ ली है और contacto@bastelar.com पर संदेश भेजने के लिए सहमत हूँ।',
+    'Я ознакомился с Политикой конфиденциальности и согласен на отправку запроса на contacto@bastelar.com.',
+    '我已阅读隐私政策，理解提交后将生成发送至 contacto@bastelar.com 的邮件。',
+    'プライバシーポリシーを確認し、contacto@bastelar.com 宛てにメールを作成することに同意します。',
+  ),
+  submitBtn: t10(
+    'Prepare & Open Email',
+    'Abrir correo con la consulta',
+    'Ouvrir dans ma messagerie',
+    'E-Mail vorbereiten & öffnen',
+    'Abrir e-mail com a mensagem',
+    'فتح البريد لإرسال الرسالة',
+    'ईमेल खोलें और भेजें',
+    'Открыть почтовый клиент',
+    '生成并打开邮件客户端',
+    'メール作成画面を開く',
+  ),
+  copyBtn: t10(
+    'Copy Message Text',
+    'Copiar texto de la consulta',
+    'Copier le message',
+    'Nachrichtentext kopieren',
+    'Copiar texto da mensagem',
+    'نسخ نص الرسالة',
+    'संदेश कॉपी करें',
+    'Скопировать текст',
+    '复制消息内容',
+    '本文をコピー',
+  ),
+  copiedNotice: t10(
+    'Copied! You can paste it into any email app addressed to contacto@bastelar.com.',
+    '¡Copiado! Puedes pegarlo en cualquier gestor de correo dirigido a contacto@bastelar.com.',
+    'Copié ! Collez le texte dans un e-mail adressé à contacto@bastelar.com.',
+    'Kopiert! Fügen Sie den Text in eine E-Mail an contacto@bastelar.com ein.',
+    'Copiado! Cole em qualquer aplicativo de e-mail para contacto@bastelar.com.',
+    'تم النسخ! يمكنك لصقه في رسالة موجهة إلى contacto@bastelar.com.',
+    'कॉपी हो गया! आप इसे contacto@bastelar.com पर ईमेल कर सकते हैं।',
+    'Скопировано! Отправьте текст на адрес contacto@bastelar.com.',
+    '已复制！可粘贴发送至 contacto@bastelar.com。',
+    'コピーしました。contacto@bastelar.com 宛てのメールに貼り付けて送信できます。',
+  ),
+  sentNotice: t10(
+    'Your email draft for contacto@bastelar.com is ready. If your mail app did not open automatically, use the Copy button below.',
+    'Tu consulta para contacto@bastelar.com está lista. Si tu gestor de correo no se abrió automáticamente, usa el botón de copiar.',
+    'Votre brouillon pour contacto@bastelar.com est prêt. Utilisez le bouton copier si besoin.',
+    'Ihr E-Mail-Entwurf an contacto@bastelar.com ist bereit. Nutzen Sie bei Bedarf die Kopier-Schaltfläche.',
+    'Seu rascunho para contacto@bastelar.com está pronto. Use o botão de copiar se o app de e-mail não abrir.',
+    'تم تجهيز رسالتك إلى contacto@bastelar.com. يمكنك نسخ النص مباشرة إذا لم يفتح تطبيق البريد.',
+    'contacto@bastelar.com के लिए आपका ईमेल ड्राफ्ट तैयार है। आवश्यकता होने पर कॉपी बटन का उपयोग करें।',
+    'Черновик письма для contacto@bastelar.com готов. Если почтовый клиент не открылся, скопируйте текст ниже.',
+    '发往 contacto@bastelar.com 的邮件草稿已就绪；若客户端未自动弹出，可点击下方按钮复制发送。',
+    'contacto@bastelar.com 宛ての下書きを用意しました。メールアプリが開かない場合は下のコピーボタンをご利用ください。',
+  ),
+  validationNotice: t10(
+    'Please fill in your name, a valid email address, your message, and check the privacy consent box.',
+    'Completa tu nombre, un correo electrónico válido, el mensaje y marca la casilla de privacidad.',
+    'Veuillez saisir votre nom, un e-mail valide, votre message et cocher la case de confidentialité.',
+    'Bitte füllen Sie Name, gültige E-Mail, Nachricht und das Datenschutz-Kontrollkästchen aus.',
+    'Preencha seu nome, um e-mail válido, a mensagem e marque a caixa de privacidade.',
+    'يرجى إدخال الاسم وبريد إلكتروني صحيح والرسالة والموافقة على سياسة الخصوصية.',
+    'कृपया नाम, मान्य ईमेल, संदेश भरें और गोपनीयता बॉक्स चुनें।',
+    'Заполните имя, корректный e-mail, сообщение и отметьте согласие с политикой конфиденциальности.',
+    '请填写您的称呼、有效邮箱、留言内容并勾选隐私政策确认框。',
+    'お名前・有効なメールアドレス・本文をご入力のうえ、同意チェックボックスにチェックを入れてください。',
+  ),
+};
+
+export interface ConsentBannerStrings {
+  title: LocalizedText;
+  summary: LocalizedText;
+  tcfNote: LocalizedText;
+  acceptAll: LocalizedText;
+  rejectNonEssential: LocalizedText;
+  configure: LocalizedText;
+  savePreferences: LocalizedText;
+  essentialTitle: LocalizedText;
+  essentialDesc: LocalizedText;
+  alwaysActive: LocalizedText;
+  adsTitle: LocalizedText;
+  adsDesc: LocalizedText;
+}
+
+export const CONSENT_STRINGS: ConsentBannerStrings = {
+  title: t10(
+    'Privacy & Cookie Preferences (GDPR / IAB TCF v2.2)',
+    'Privacidad y preferencias de cookies (RGPD / Marco TCF v2.2)',
+    'Confidentialité et cookies (RGPD / IAB TCF v2.2)',
+    'Datenschutz & Cookie-Einstellungen (DSGVO / IAB TCF v2.2)',
+    'Privacidade e Preferências de Cookies (RGPD / TCF v2.2)',
+    'الخصوصية وتفضيلات ملفات الارتباط (GDPR / TCF v2.2)',
+    'गोपनीयता और कुकी प्राथमिकताएं (GDPR / TCF v2.2)',
+    'Конфиденциальность и настройки Cookie (GDPR / TCF v2.2)',
+    '隐私与 Cookie 偏好设置（GDPR / IAB TCF v2.2）',
+    'プライバシーと Cookie 設定（GDPR / IAB TCF v2.2）',
+  ),
+  summary: t10(
+    'AidCue uses essential browser storage to keep your language and local training profiles on your device. If advertising (Google AdSense) is active, third parties may store or access device information and cookies with your consent.',
+    'AidCue utiliza almacenamiento local necesario para recordar tu idioma y tus perfiles de entrenamiento en tu dispositivo. Cuando se muestran anuncios (Google AdSense), terceros socios pueden almacenar o acceder a cookies en tu dispositivo según tu consentimiento.',
+    'AidCue utilise un stockage essentiel pour la langue et vos profils locaux. Avec votre accord, des partenaires publicitaires (Google AdSense) peuvent utiliser des cookies conformément au cadre TCF v2.2.',
+    'AidCue speichert Sprache und Übungsprofile lokal. Mit Ihrer Einwilligung können Drittanbieter wie Google AdSense Cookies gemäß IAB TCF v2.2 einsetzen.',
+    'O AidCue usa armazenamento essencial para idioma e perfis locais. Com o seu consentimento, parceiros de anúncios como o Google AdSense podem utilizar cookies conforme o TCF v2.2.',
+    'يستخدم AidCue تخزيناً ضرورياً للغة وملفات التدريب المحلية، ومع موافقتك قد يستخدم شركاء الإعلان مثل Google AdSense ملفات تعريف الارتباط وفق إطار TCF v2.2.',
+    'AidCue भाषा और स्थानीय अभ्यास प्रोफ़ाइल के लिए आवश्यक स्टोरेज का उपयोग करता है। आपकी सहमति से Google AdSense जैसे तृतीय-पक्ष कुकीज़ का उपयोग कर सकते हैं।',
+    'AidCue использует локальное хранилище для языка и профилей. С вашего согласия рекламные партнёры (Google AdSense) могут применять cookie по стандарту TCF v2.2.',
+    'AidCue 使用必要本地存储保存语言与练习档案；在您同意的情况下，Google AdSense 等第三方合作伙伴可依 IAB TCF v2.2 框架存取广告 Cookie。',
+    'AidCueは言語や学習データ保持のため必須ストレージを使用します。ご同意いただいた場合、Google AdSense等の第三者パートナーがTCF v2.2に準拠してCookieを利用することがあります。',
+  ),
+  tcfNote: t10(
+    'Aligned with EU GDPR & IAB Europe TCF v2.2 transparency controls (Purpose 1: Device Storage & Access; Advertising Measurement & Personalization).',
+    'Control de consentimiento adaptado al RGPD (España/UE) y al marco de transparencia IAB TCF v2.2 (Finalidad 1: almacenamiento/acceso en dispositivo; anuncios y medición).',
+    'Conforme au RGPD (UE) et au cadre IAB TCF v2.2 (Finalité 1 : stockage/accès sur l’appareil ; publicité et mesure).',
+    'Angepasst an DSGVO (EU) und IAB TCF v2.2 (Zweck 1: Gerätespeicher & Zugriff; Anzeigenmessung und Personalisierung).',
+    'Em conformidade com o RGPD (UE) e o padrão IAB TCF v2.2 (Finalidade 1: armazenamento no dispositivo; anúncios e medição).',
+    'متوافق مع متطلبات اللائحة الأوروبية GDPR وإطار الشفافية IAB TCF v2.2.',
+    'EU GDPR और IAB TCF v2.2 पारदर्शिता मानकों के अनुरूप।',
+    'Соответствует требованиям GDPR (ЕС) и стандарту IAB TCF v2.2.',
+    '遵循欧盟 GDPR 及 IAB TCF v2.2 透明与同意框架。',
+    'EU GDPR および IAB TCF v2.2 透明性・同意フレームワーク準拠。',
+  ),
+  acceptAll: t10(
+    'Accept All',
+    'Aceptar todo',
+    'Tout accepter',
+    'Alle akzeptieren',
+    'Aceitar tudo',
+    'قبول الكل',
+    'सभी स्वीकार करें',
+    'Принять все',
+    '全部接受',
+    'すべて同意',
+  ),
+  rejectNonEssential: t10(
+    'Reject Non-Essential',
+    'Rechazar no esenciales',
+    'Refuser les non essentiels',
+    'Nur notwendige',
+    'Rejeitar não essenciais',
+    'رفض غير الضرورية',
+    'अनावश्यक अस्वीकार करें',
+    'Отклонить необязательные',
+    '仅保留必要项',
+    '必須のみ許可',
+  ),
+  configure: t10(
+    'Configure',
+    'Configurar',
+    'Configurer',
+    'Einstellungen',
+    'Configurar',
+    'تخصيص',
+    'कॉन्फ़िगर करें',
+    'Настроить',
+    '偏好设置',
+    '詳細設定',
+  ),
+  savePreferences: t10(
+    'Save Preferences',
+    'Guardar preferencias',
+    'Enregistrer mes choix',
+    'Auswahl speichern',
+    'Salvar preferências',
+    'حفظ التفضيلات',
+    'प्राथमिकताएं सहेजें',
+    'Сохранить настройки',
+    '保存偏好设置',
+    '設定を保存',
+  ),
+  essentialTitle: t10(
+    'Strictly Necessary Technical Storage',
+    'Almacenamiento técnico estrictamente necesario',
+    'Stockage technique strictement nécessaire',
+    'Technisch notwendige Speicherung',
+    'Armazenamento técnico estritamente necessário',
+    'التخزين التقني الضروري',
+    'अत्यंत आवश्यक तकनीकी संग्रहण',
+    'Технически необходимое хранение',
+    '严格必要的技术存储',
+    '厳格に必須の技術ストレージ',
+  ),
+  essentialDesc: t10(
+    'Required for language selection, consent status, and local JSON responder profiles.',
+    'Imprescindible para el idioma seleccionado, recordar tu consentimiento y los perfiles locales.',
+    'Indispensable pour la langue, le statut de consentement et vos profils locaux.',
+    'Erforderlich für Sprachwahl, Einwilligungsstatus und lokale Übungsprofile.',
+    'Necessário para idioma, registro de consentimento e perfis locais de estudo.',
+    'ضروري لحفظ اللغة وحالة الموافقة وملفات التدريب المحلية.',
+    'भाषा चयन, सहमति स्थिति और स्थानीय अभ्यास प्रोफ़ाइल के लिए आवश्यक।',
+    'Необходимо для языка интерфейса, статуса согласия и локальных профилей.',
+    '用于保存语言选择、同意记录与本地练习档案，无法关闭。',
+    '言語設定・同意状態・ローカルプロファイル保持のために必須です。',
+  ),
+  alwaysActive: t10(
+    'Always active',
+    'Siempre activo',
+    'Toujours actif',
+    'Immer aktiv',
+    'Sempre ativo',
+    'نشط دائماً',
+    'हमेशा सक्रिय',
+    'Всегда активно',
+    '始终启用',
+    '常に有効',
+  ),
+  adsTitle: t10(
+    'Advertising & Measurement Cookies (Google AdSense / IAB TCF v2.2)',
+    'Cookies de publicidad y medición (Google AdSense / IAB TCF v2.2)',
+    'Cookies publicitaires et mesure (Google AdSense / TCF v2.2)',
+    'Werbe- & Mess-Cookies (Google AdSense / IAB TCF v2.2)',
+    'Cookies de publicidade e medição (Google AdSense / TCF v2.2)',
+    'ملفات الإعلانات والقياس (Google AdSense / TCF v2.2)',
+    'विज्ञापन और मापन कुकीज़ (Google AdSense / TCF v2.2)',
+    'Рекламные и измерительные Cookie (Google AdSense / TCF v2.2)',
+    '广告与效果衡量 Cookie（Google AdSense / IAB TCF v2.2）',
+    '広告配信・測定用 Cookie（Google AdSense / TCF v2.2）',
+  ),
+  adsDesc: t10(
+    'Allows third-party vendors such as Google to use cookies (including DoubleClick) for ad delivery, personalization, and frequency measurement.',
+    'Permite que proveedores terceros como Google utilicen cookies (como DoubleClick) para mostrar anuncios y medir su rendimiento.',
+    'Autorise Google et ses partenaires à utiliser des cookies publicitaires selon vos choix.',
+    'Ermöglicht Google und Partnern die Nutzung von Werbe-Cookies (z. B. DoubleClick) zur Anzeigenschaltung.',
+    'Permite ao Google e parceiros o uso de cookies (como DoubleClick) para exibir e medir anúncios.',
+    'يسمح لشركاء مثل Google باستخدام ملفات تعريف الارتباط لعرض الإعلانات وقياسها.',
+    'Google जैसे विक्रेताओं को विज्ञापन दिखाने और मापने के लिए कुकीज़ का उपयोग करने की अनुमति देता है।',
+    'Позволяет Google и партнёрам использовать файлы cookie для показа и измерения рекламы.',
+    '允许 Google 等第三方供应商使用 Cookie（包括 DoubleClick）进行广告展示与效果评估。',
+    'Google 等の配信事業者が広告表示・計測のために Cookie を利用することを許可します。',
+  ),
+};

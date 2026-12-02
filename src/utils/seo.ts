@@ -1,12 +1,12 @@
 import {
-  CANONICAL_ORIGIN,
   SUPPORTED_LANGUAGES,
   getCanonicalUrl,
   getLanguageMeta,
 } from '../i18n/config';
-import type {LangCode} from '../types';
+import type {LangCode, SitePage} from '../types';
 
 export interface SeoPayload {
+  page?: SitePage;
   title: string;
   description: string;
   faqs: Array<{question: string; answer: string}>;
@@ -41,8 +41,9 @@ function upsertLink(rel: string, href: string, hreflang?: string): void {
 export function syncDocumentSeo(lang: LangCode, payload: SeoPayload): void {
   if (typeof document === 'undefined') return;
 
+  const page: SitePage = payload.page ?? 'home';
   const meta = getLanguageMeta(lang);
-  const canonicalUrl = getCanonicalUrl(lang);
+  const canonicalUrl = getCanonicalUrl(lang, page);
 
   document.documentElement.lang = lang;
   document.documentElement.dir = meta.dir;
@@ -56,9 +57,9 @@ export function syncDocumentSeo(lang: LangCode, payload: SeoPayload): void {
   upsertMeta('name', 'twitter:description', payload.description);
 
   upsertLink('canonical', canonicalUrl);
-  upsertLink('alternate', `${CANONICAL_ORIGIN}/`, 'x-default');
+  upsertLink('alternate', getCanonicalUrl('en', page), 'x-default');
   for (const item of SUPPORTED_LANGUAGES) {
-    upsertLink('alternate', getCanonicalUrl(item.code), item.hreflang);
+    upsertLink('alternate', getCanonicalUrl(item.code, page), item.hreflang);
   }
 
   const jsonLd = {
@@ -67,16 +68,22 @@ export function syncDocumentSeo(lang: LangCode, payload: SeoPayload): void {
       {
         '@type': 'SoftwareApplication',
         name: 'AidCue',
-        url: canonicalUrl,
+        url: getCanonicalUrl(lang, 'home'),
         inLanguage: lang,
         applicationCategory: 'EducationalApplication',
         operatingSystem: 'Web',
         isAccessibleForFree: true,
         description: payload.description,
+        publisher: {
+          '@type': 'Organization',
+          name: 'Bastelar',
+          url: 'https://bastelar.com',
+          email: 'contacto@bastelar.com',
+        },
         offers: {
           '@type': 'Offer',
           price: '0',
-          priceCurrency: 'USD',
+          priceCurrency: 'EUR',
         },
       },
       {
@@ -104,3 +111,4 @@ export function syncDocumentSeo(lang: LangCode, payload: SeoPayload): void {
   }
   scriptEl.textContent = JSON.stringify(jsonLd);
 }
+

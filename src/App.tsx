@@ -8,20 +8,37 @@ import {
   Zap,
 } from 'lucide-react';
 import {ClinicMode} from './components/ClinicMode';
-import {DrillMode} from './components/DrillMode';
 import {
-  EditorialAndMonetization,
-  MediaNetAdSlot,
-} from './components/EditorialAndMonetization';
+  CookieConsentBanner,
+  loadStoredConsent,
+  saveStoredConsent,
+} from './components/CookieConsentBanner';
+import {DrillMode} from './components/DrillMode';
+import {EditorialAndMonetization} from './components/EditorialAndMonetization';
 import {GuidesMode} from './components/GuidesMode';
+import {LegalPagesView} from './components/LegalPagesView';
 import {ProfileModal} from './components/ProfileModal';
 import {SimulatorMode} from './components/SimulatorMode';
 import {EDITORIAL_FAQS} from './data/editorial';
 import {
+  ABOUT_CONTENT,
+  CONTACT_CONTENT,
+  COOKIES_CONTENT,
+  LEGAL_NOTICE_CONTENT,
+  PRIVACY_CONTENT,
+  TRUST_NAV_LABELS,
+} from './data/legalPages';
+import {
   CANONICAL_ORIGIN,
+  SITE_BRAND_OWNER,
+  SITE_CONTACT_EMAIL,
   SUPPORTED_LANGUAGES,
+  TRUST_PAGES,
   detectInitialLanguage,
+  detectInitialPage,
+  getPageHref,
   persistLanguagePreference,
+  pushNavigationState,
 } from './i18n/config';
 import {pickText} from './i18n/helpers';
 import {UI_STRINGS} from './i18n/uiStrings';
@@ -31,6 +48,7 @@ import type {
   ProfileData,
   ProfileStore,
   ProtocolId,
+  SitePage,
   TrainingMode,
 } from './types';
 import {syncDocumentSeo} from './utils/seo';
@@ -46,9 +64,17 @@ import {
 
 export default function App() {
   const [lang, setLang] = useState<LangCode>(() => detectInitialLanguage());
+  const [page, setPage] = useState<SitePage>(() => detectInitialPage());
   const [mode, setMode] = useState<TrainingMode>('guides');
   const [store, setStore] = useState<ProfileStore>(() => loadProfileStore());
   const [profileModalOpen, setProfileModalOpen] = useState(false);
+
+  const initialConsent = useMemo(() => loadStoredConsent(), []);
+  const [hasSavedConsent, setHasSavedConsent] = useState(() => initialConsent !== null);
+  const [adsConsent, setAdsConsent] = useState(() => initialConsent?.advertising ?? false);
+  const [consentBannerOpen, setConsentBannerOpen] = useState(
+    () => initialConsent === null,
+  );
 
   const ui = UI_STRINGS[lang] ?? UI_STRINGS.en;
 
@@ -64,16 +90,43 @@ export default function App() {
   }, [store]);
 
   useEffect(() => {
-    persistLanguagePreference(lang);
+    const onPopState = () => {
+      setLang(detectInitialLanguage());
+      setPage(detectInitialPage());
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    persistLanguagePreference(lang, page);
+
+    let pageTitle = ui.seoTitle;
+    let pageDescription = ui.seoDescription;
+
+    if (page === 'about') {
+      pageTitle = `${pickText(ABOUT_CONTENT.title, lang)} — AidCue`;
+      pageDescription = pickText(ABOUT_CONTENT.subtitle, lang);
+    } else if (page === 'privacy') {
+      pageTitle = `${pickText(PRIVACY_CONTENT.title, lang)} — AidCue`;
+    } else if (page === 'cookies') {
+      pageTitle = `${pickText(COOKIES_CONTENT.title, lang)} — AidCue`;
+    } else if (page === 'legal') {
+      pageTitle = `${pickText(LEGAL_NOTICE_CONTENT.title, lang)} — AidCue`;
+    } else if (page === 'contact') {
+      pageTitle = `${pickText(CONTACT_CONTENT.title, lang)} — AidCue`;
+    }
+
     syncDocumentSeo(lang, {
-      title: ui.seoTitle,
-      description: ui.seoDescription,
+      page,
+      title: pageTitle,
+      description: pageDescription,
       faqs: EDITORIAL_FAQS.map((f) => ({
         question: pickText(f.question, lang),
         answer: pickText(f.answer, lang),
       })),
     });
-  }, [lang, ui.seoTitle, ui.seoDescription]);
+  }, [lang, page, ui.seoTitle, ui.seoDescription]);
 
   const updateActiveProfile = useCallback(
     (updater: (prev: ProfileData) => ProfileData) => {
@@ -96,6 +149,19 @@ export default function App() {
   const handleLanguageChange = (nextLang: LangCode) => {
     setLang(nextLang);
     updateActiveProfile((p) => recordLanguageVisit(p, nextLang));
+  };
+
+  const navigateToPage = (nextPage: SitePage) => {
+    setPage(nextPage);
+    pushNavigationState(lang, nextPage);
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  };
+
+  const handleSaveConsent = (advertising: boolean) => {
+    saveStoredConsent(advertising);
+    setAdsConsent(advertising);
+    setHasSavedConsent(true);
+    setConsentBannerOpen(false);
   };
 
   const handleReviewProtocol = useCallback(
@@ -198,10 +264,29 @@ export default function App() {
   };
 
   const switchToMode = (nextMode: TrainingMode) => {
+    if (page !== 'home') {
+      setPage('home');
+      pushNavigationState(lang, 'home');
+    }
     setMode(nextMode);
-    const el = document.getElementById('trainer-workspace');
-    if (el) {
-      el.scrollIntoView({behavior: 'smooth', block: 'start'});
+    setTimeout(() => {
+      const el = document.getElementById('trainer-workspace');
+      if (el) {
+        el.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+    }, 30);
+  };
+
+  const scrollToStudyGuide = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    if (page !== 'home') {
+      setPage('home');
+      pushNavigationState(lang, 'home');
+      setTimeout(() => {
+        document.getElementById('study-guide')?.scrollIntoView({behavior: 'smooth'});
+      }, 60);
+    } else {
+      document.getElementById('study-guide')?.scrollIntoView({behavior: 'smooth'});
     }
   };
 
@@ -211,9 +296,10 @@ export default function App() {
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
           <a
-            href={lang === 'en' ? '/' : `/?lang=${lang}`}
+            href={getPageHref(lang, 'home')}
             onClick={(e) => {
               e.preventDefault();
+              navigateToPage('home');
               setMode('guides');
             }}
             className="font-display text-xl font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
@@ -223,13 +309,13 @@ export default function App() {
 
           <nav
             aria-label="Primary"
-            className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600"
+            className="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-600"
           >
             <button
               type="button"
               onClick={() => switchToMode('simulator')}
               className={`whitespace-nowrap shrink-0 pb-0.5 transition-colors ${
-                mode === 'simulator'
+                page === 'home' && mode === 'simulator'
                   ? 'text-slate-900 border-b-2 border-red-600 font-semibold'
                   : 'hover:text-slate-900'
               }`}
@@ -240,7 +326,7 @@ export default function App() {
               type="button"
               onClick={() => switchToMode('guides')}
               className={`whitespace-nowrap shrink-0 pb-0.5 transition-colors ${
-                mode === 'guides'
+                page === 'home' && mode === 'guides'
                   ? 'text-slate-900 border-b-2 border-red-600 font-semibold'
                   : 'hover:text-slate-900'
               }`}
@@ -251,7 +337,7 @@ export default function App() {
               type="button"
               onClick={() => switchToMode('drill')}
               className={`whitespace-nowrap shrink-0 pb-0.5 transition-colors ${
-                mode === 'drill'
+                page === 'home' && mode === 'drill'
                   ? 'text-slate-900 border-b-2 border-red-600 font-semibold'
                   : 'hover:text-slate-900'
               }`}
@@ -262,7 +348,7 @@ export default function App() {
               type="button"
               onClick={() => switchToMode('clinic')}
               className={`whitespace-nowrap shrink-0 pb-0.5 transition-colors ${
-                mode === 'clinic'
+                page === 'home' && mode === 'clinic'
                   ? 'text-slate-900 border-b-2 border-red-600 font-semibold'
                   : 'hover:text-slate-900'
               }`}
@@ -270,10 +356,39 @@ export default function App() {
               {ui.navClinic}
             </button>
             <a
-              href="#study-guide"
+              href={`${getPageHref(lang, 'home')}#study-guide`}
+              onClick={scrollToStudyGuide}
               className="whitespace-nowrap shrink-0 hover:text-slate-900 transition-colors"
             >
               {ui.navGuideSection}
+            </a>
+            <a
+              href={getPageHref(lang, 'about')}
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToPage('about');
+              }}
+              className={`whitespace-nowrap shrink-0 pb-0.5 transition-colors ${
+                page === 'about'
+                  ? 'text-slate-900 border-b-2 border-red-600 font-semibold'
+                  : 'hover:text-slate-900'
+              }`}
+            >
+              {pickText(TRUST_NAV_LABELS.about, lang)}
+            </a>
+            <a
+              href={getPageHref(lang, 'contact')}
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToPage('contact');
+              }}
+              className={`whitespace-nowrap shrink-0 pb-0.5 transition-colors ${
+                page === 'contact'
+                  ? 'text-slate-900 border-b-2 border-red-600 font-semibold'
+                  : 'hover:text-slate-900'
+              }`}
+            >
+              {pickText(TRUST_NAV_LABELS.contact, lang)}
             </a>
           </nav>
 
@@ -310,181 +425,247 @@ export default function App() {
       </header>
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 space-y-8">
-        {/* Hero Overview */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-3xl space-y-3">
-              <div className="text-xs font-bold text-red-600">
-                {ui.heroEyebrow}
+        {page === 'home' ? (
+          <>
+            {/* Hero Overview */}
+            <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+              <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+                <div className="max-w-3xl space-y-3">
+                  <div className="text-xs font-bold text-red-600">
+                    {ui.heroEyebrow}
+                  </div>
+                  <h1
+                    className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight"
+                    style={{textWrap: 'balance'}}
+                  >
+                    {ui.heroTitle}
+                  </h1>
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+                    {ui.heroSubtitle}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => switchToMode('simulator')}
+                    className="whitespace-nowrap shrink-0 rounded-xl bg-red-600 px-5 py-3 text-sm font-bold text-white hover:bg-red-700 transition-colors"
+                  >
+                    {ui.heroCta}
+                  </button>
+                </div>
               </div>
-              <h1
-                className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight"
-                style={{textWrap: 'balance'}}
-              >
-                {ui.heroTitle}
-              </h1>
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
-                {ui.heroSubtitle}
-              </p>
-            </div>
+            </section>
 
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <button
-                type="button"
-                onClick={() => switchToMode('simulator')}
-                className="whitespace-nowrap shrink-0 rounded-xl bg-red-600 px-5 py-3 text-sm font-bold text-white hover:bg-red-700 transition-colors"
+            {/* Interactive Training Workspace */}
+            <section id="trainer-workspace" className="space-y-5">
+              {/* 4-Mode Switcher */}
+              <div
+                className="grid grid-cols-2 gap-2.5 sm:grid-cols-4"
+                role="tablist"
+                aria-label="Training Modes"
               >
-                {ui.heroCta}
-              </button>
-            </div>
-          </div>
-        </section>
-
-        {/* Interactive Training Workspace */}
-        <section id="trainer-workspace" className="space-y-5">
-          {/* 4-Mode Switcher */}
-          <div
-            className="grid grid-cols-2 gap-2.5 sm:grid-cols-4"
-            role="tablist"
-            aria-label="Training Modes"
-          >
-            {(
-              [
-                {
-                  id: 'simulator' as const,
-                  label: ui.modeSimulatorTitle,
-                  icon: Activity,
-                },
-                {
-                  id: 'guides' as const,
-                  label: ui.modeGuidesTitle,
-                  icon: BookOpen,
-                },
-                {
-                  id: 'drill' as const,
-                  label: ui.modeDrillTitle,
-                  icon: Zap,
-                },
-                {
-                  id: 'clinic' as const,
-                  label: ui.modeClinicTitle,
-                  icon: Stethoscope,
-                  count: activeProfile.mistakeLog.length,
-                },
-              ]
-            ).map((item) => {
-              const active = mode === item.id;
-              const Icon = item.icon;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setMode(item.id)}
-                  className={`flex items-center justify-center gap-2 rounded-xl border px-3.5 py-3 text-xs sm:text-sm font-bold transition-colors ${
-                    active
-                      ? 'border-slate-900 bg-slate-900 text-white'
-                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-                  }`}
-                >
-                  <Icon className="h-4 w-4 shrink-0" />
-                  <span className="truncate">{item.label}</span>
-                  {typeof item.count === 'number' && item.count > 0 && (
-                    <span
-                      className={`tabular-nums text-xs ${
-                        active ? 'text-amber-300' : 'text-amber-700'
+                {(
+                  [
+                    {
+                      id: 'simulator' as const,
+                      label: ui.modeSimulatorTitle,
+                      icon: Activity,
+                    },
+                    {
+                      id: 'guides' as const,
+                      label: ui.modeGuidesTitle,
+                      icon: BookOpen,
+                    },
+                    {
+                      id: 'drill' as const,
+                      label: ui.modeDrillTitle,
+                      icon: Zap,
+                    },
+                    {
+                      id: 'clinic' as const,
+                      label: ui.modeClinicTitle,
+                      icon: Stethoscope,
+                      count: activeProfile.mistakeLog.length,
+                    },
+                  ]
+                ).map((item) => {
+                  const active = mode === item.id;
+                  const Icon = item.icon;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setMode(item.id)}
+                      className={`flex items-center justify-center gap-2 rounded-xl border px-3.5 py-3 text-xs sm:text-sm font-bold transition-colors ${
+                        active
+                          ? 'border-slate-900 bg-slate-900 text-white'
+                          : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                       }`}
                     >
-                      ({item.count})
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
+                      <Icon className="h-4 w-4 shrink-0" />
+                      <span className="truncate">{item.label}</span>
+                      {typeof item.count === 'number' && item.count > 0 && (
+                        <span
+                          className={`tabular-nums text-xs ${
+                            active ? 'text-amber-300' : 'text-amber-700'
+                          }`}
+                        >
+                          ({item.count})
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
 
-          {mode === 'simulator' && (
-            <SimulatorMode
-              lang={lang}
-              ui={ui}
-              profile={activeProfile}
-              onRecordAnswer={handleRecordAnswer}
-              onCompleteScenario={handleCompleteScenario}
-            />
-          )}
+              {mode === 'simulator' && (
+                <SimulatorMode
+                  lang={lang}
+                  ui={ui}
+                  profile={activeProfile}
+                  onRecordAnswer={handleRecordAnswer}
+                  onCompleteScenario={handleCompleteScenario}
+                />
+              )}
 
-          {mode === 'guides' && (
-            <GuidesMode
-              lang={lang}
-              ui={ui}
-              onReviewProtocol={handleReviewProtocol}
-            />
-          )}
+              {mode === 'guides' && (
+                <GuidesMode
+                  lang={lang}
+                  ui={ui}
+                  onReviewProtocol={handleReviewProtocol}
+                />
+              )}
 
-          {mode === 'drill' && (
-            <DrillMode
-              lang={lang}
-              ui={ui}
-              onRecordAnswer={handleRecordAnswer}
-            />
-          )}
+              {mode === 'drill' && (
+                <DrillMode
+                  lang={lang}
+                  ui={ui}
+                  onRecordAnswer={handleRecordAnswer}
+                />
+              )}
 
-          {mode === 'clinic' && (
-            <ClinicMode
-              lang={lang}
-              ui={ui}
-              profile={activeProfile}
-              onRecordAnswer={handleRecordAnswer}
-            />
-          )}
-        </section>
+              {mode === 'clinic' && (
+                <ClinicMode
+                  lang={lang}
+                  ui={ui}
+                  profile={activeProfile}
+                  onRecordAnswer={handleRecordAnswer}
+                />
+              )}
+            </section>
 
-        {/* Media.net Ad Slot #1 (Between Simulator/Guides and Editorial SEO Guide) */}
-        <MediaNetAdSlot
-          slotId="aidcue-medianet-mid"
-          label={ui.adSlotLabel}
-          variant="leaderboard"
-        />
-
-        {/* Editorial SEO Reference, Affiliate Gear, FAQ & Disclaimer */}
-        <EditorialAndMonetization lang={lang} ui={ui} />
-
-        {/* Media.net Ad Slot #2 (Bottom of Page) */}
-        <MediaNetAdSlot
-          slotId="aidcue-medianet-bottom"
-          label={ui.adSlotLabel}
-          variant="rectangle"
-        />
+            {/* Editorial SEO Reference, FAQs, Discrete Affiliate Reference & Disclaimer */}
+            <EditorialAndMonetization lang={lang} ui={ui} />
+          </>
+        ) : (
+          <LegalPagesView
+            page={page}
+            lang={lang}
+            onNavigatePage={navigateToPage}
+            onOpenCookieSettings={() => setConsentBannerOpen(true)}
+          />
+        )}
       </main>
 
+      {/* Clear Persistent Footer with Single-Click Legal, About, Contact & Cookie Preferences */}
       <footer className="border-t border-slate-200 bg-white mt-10">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-6 sm:px-6 text-xs text-slate-500">
-          <div>
-            {ui.footerNote} ·{' '}
-            <a
-              href={`${CANONICAL_ORIGIN}/`}
-              className="font-medium text-slate-700 hover:underline"
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-5 text-xs text-slate-600">
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between border-b border-slate-200 pb-5">
+            <div className="space-y-1">
+              <div className="font-semibold text-slate-900">
+                {SITE_BRAND_OWNER} ·{' '}
+                <a
+                  href={`${CANONICAL_ORIGIN}/`}
+                  className="hover:underline"
+                >
+                  aidcue.bastelar.com
+                </a>{' '}
+                ·{' '}
+                <a
+                  href={`mailto:${SITE_CONTACT_EMAIL}`}
+                  className="text-blue-700 hover:underline"
+                >
+                  {SITE_CONTACT_EMAIL}
+                </a>
+              </div>
+              <p className="text-slate-500">{ui.footerNote}</p>
+            </div>
+
+            <nav
+              aria-label={pickText(TRUST_NAV_LABELS.legalSectionTitle, lang)}
+              className="flex flex-wrap items-center gap-x-5 gap-y-2 font-medium text-slate-700"
             >
-              {CANONICAL_ORIGIN}
-            </a>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            {SUPPORTED_LANGUAGES.map((l) => (
+              {TRUST_PAGES.map((trustPage) => (
+                <a
+                  key={trustPage}
+                  href={getPageHref(lang, trustPage)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateToPage(trustPage);
+                  }}
+                  className={`hover:text-red-600 transition-colors ${
+                    page === trustPage ? 'font-bold text-slate-900 underline' : ''
+                  }`}
+                >
+                  {pickText(TRUST_NAV_LABELS[trustPage], lang)}
+                </a>
+              ))}
               <button
-                key={l.code}
                 type="button"
-                onClick={() => handleLanguageChange(l.code)}
-                className={`hover:text-slate-900 ${
-                  l.code === lang ? 'font-bold text-slate-900 underline' : ''
-                }`}
+                onClick={() => setConsentBannerOpen(true)}
+                className="text-blue-700 hover:text-blue-900 hover:underline font-medium"
               >
-                {l.nativeName}
+                {pickText(TRUST_NAV_LABELS.cookieSettings, lang)}
               </button>
-            ))}
+            </nav>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span className="text-slate-500">
+              Madrid, Spain (EU) ·{' '}
+              <a
+                href="https://bastelar.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline"
+              >
+                bastelar.com
+              </a>
+            </span>
+
+            <div className="flex flex-wrap items-center gap-3">
+              {SUPPORTED_LANGUAGES.map((l) => (
+                <a
+                  key={l.code}
+                  href={getPageHref(l.code, page)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleLanguageChange(l.code);
+                  }}
+                  className={`hover:text-slate-900 ${
+                    l.code === lang ? 'font-bold text-slate-900 underline' : 'text-slate-500'
+                  }`}
+                >
+                  {l.nativeName}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </footer>
+
+      <CookieConsentBanner
+        lang={lang}
+        open={consentBannerOpen}
+        initialAdvertising={adsConsent}
+        hasSavedRecord={hasSavedConsent}
+        onSave={handleSaveConsent}
+        onNavigatePage={navigateToPage}
+        onCloseIfSaved={() => setConsentBannerOpen(false)}
+      />
 
       <ProfileModal
         open={profileModalOpen}

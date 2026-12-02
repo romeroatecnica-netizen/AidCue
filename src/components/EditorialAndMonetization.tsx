@@ -14,89 +14,24 @@ import {
 } from '../utils/affiliate';
 import type {LangCode} from '../types';
 
-export const MediaNetAdSlot: React.FC<{
-  slotId: string;
-  label: string;
-  variant: 'leaderboard' | 'rectangle';
-}> = ({slotId, label, variant}) => {
-  const heightCls = variant === 'leaderboard' ? 'min-h-[100px]' : 'min-h-[250px]';
-  return (
-    <aside
-      id={slotId}
-      aria-label={label}
-      data-ad-network="media-net"
-      className={`ad-slot-container print:hidden flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white px-4 py-3 text-center ${heightCls}`}
-    >
-      <span className="text-[11px] font-medium text-slate-400">{label}</span>
-      <div className="mt-1 text-xs text-slate-400">
-        Media.net Responsive Container ({variant === 'leaderboard' ? '728×90 / Fluid' : '300×250 / Fluid'})
-      </div>
-    </aside>
-  );
-};
-
 export const EditorialAndMonetization: React.FC<{
   lang: LangCode;
   ui: UiStrings;
 }> = ({lang, ui}) => {
-  const [openFaqId, setOpenFaqId] = useState<string | null>(EDITORIAL_FAQS[0].id);
+  // Keep all FAQ answers visible in the initial DOM for immediate reading & SEO crawlability,
+  // while still letting users collapse individual items if desired.
+  const [collapsedFaqs, setCollapsedFaqs] = useState<Record<string, boolean>>({});
+
+  const toggleFaq = (id: string) => {
+    setCollapsedFaqs((prev) => ({
+      ...prev,
+      [id]: !prev[id],
+    }));
+  };
 
   return (
-    <div className="space-y-10">
-      {/* Contextual Affiliate Gear Block */}
-      <section
-        aria-labelledby="affiliate-gear-heading"
-        className="rounded-xl border border-slate-200 bg-white p-6"
-      >
-        <div className="space-y-2">
-          <h2
-            id="affiliate-gear-heading"
-            className="font-display text-lg font-bold text-slate-900"
-          >
-            {ui.affiliateHeading}
-          </h2>
-          <p className="rounded-lg border border-slate-200 bg-[#F8FAFC] px-3.5 py-2 text-xs text-slate-600 leading-relaxed">
-            {ui.affiliateDisclosure}
-          </p>
-        </div>
-
-        <div className="mt-4 grid gap-4 md:grid-cols-3">
-          {AFFILIATE_GEAR.map((item) => {
-            const affiliateUrl = forceAmazonEsAffiliateUrl(item.url);
-            return (
-              <article
-                key={item.id}
-                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-[#F8FAFC] p-4"
-              >
-                <div>
-                  <div className="text-xs font-semibold text-blue-700">
-                    {pickText(item.category, lang)}
-                  </div>
-                  <h3 className="mt-1 font-display text-sm font-bold text-slate-900 leading-snug">
-                    {pickText(item.title, lang)}
-                  </h3>
-                  <p className="mt-2 text-xs text-slate-600 leading-relaxed">
-                    {pickText(item.description, lang)}
-                  </p>
-                </div>
-                <div className="mt-4 pt-3 border-t border-slate-200">
-                  <a
-                    href={affiliateUrl}
-                    target={AFFILIATE_LINK_TARGET}
-                    rel={AFFILIATE_LINK_REL}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-900 hover:text-red-600 transition-colors"
-                  >
-                    <span>{ui.affiliateVisitLink}</span>
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* SEO Editorial Reference Section */}
+    <div className="space-y-8">
+      {/* Structured SEO Editorial Reference Section (450-650+ words visible in initial DOM) */}
       <section
         id="study-guide"
         aria-labelledby="editorial-guide-heading"
@@ -131,7 +66,7 @@ export const EditorialAndMonetization: React.FC<{
         </div>
       </section>
 
-      {/* Interactive FAQ Accordion */}
+      {/* FAQ Section — All Q&As rendered visibly in initial DOM */}
       <section
         aria-labelledby="faq-heading"
         className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8"
@@ -144,14 +79,14 @@ export const EditorialAndMonetization: React.FC<{
         </h2>
         <div className="mt-4 divide-y divide-slate-200">
           {EDITORIAL_FAQS.map((faq) => {
-            const isOpen = openFaqId === faq.id;
+            const isOpen = !collapsedFaqs[faq.id];
             return (
-              <div key={faq.id} className="py-3.5">
+              <div key={faq.id} className="py-4">
                 <button
                   type="button"
                   aria-expanded={isOpen}
-                  onClick={() => setOpenFaqId(isOpen ? null : faq.id)}
-                  className="flex w-full items-center justify-between gap-4 text-start font-display text-sm font-bold text-slate-900 hover:text-red-600 transition-colors"
+                  onClick={() => toggleFaq(faq.id)}
+                  className="flex w-full items-center justify-between gap-4 text-start font-display text-sm sm:text-base font-bold text-slate-900 hover:text-red-600 transition-colors"
                 >
                   <span>{pickText(faq.question, lang)}</span>
                   <ChevronDown
@@ -161,11 +96,64 @@ export const EditorialAndMonetization: React.FC<{
                   />
                 </button>
                 {isOpen && (
-                  <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                  <p className="mt-2.5 text-sm text-slate-600 leading-relaxed max-w-4xl">
                     {pickText(faq.answer, lang)}
                   </p>
                 )}
               </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Discreet, Contextually Integrated Equipment Reference (Amazon.es) */}
+      <section
+        aria-labelledby="affiliate-gear-heading"
+        className="rounded-xl border border-slate-200 bg-white p-6"
+      >
+        <div className="space-y-2">
+          <h2
+            id="affiliate-gear-heading"
+            className="font-display text-base font-bold text-slate-900"
+          >
+            {ui.affiliateHeading}
+          </h2>
+          <p className="rounded-lg border border-slate-200 bg-[#F8FAFC] px-3.5 py-2 text-xs text-slate-600 leading-relaxed">
+            {ui.affiliateDisclosure}
+          </p>
+        </div>
+
+        <div className="mt-4 grid gap-4 md:grid-cols-3">
+          {AFFILIATE_GEAR.map((item) => {
+            const affiliateUrl = forceAmazonEsAffiliateUrl(item.url);
+            return (
+              <article
+                key={item.id}
+                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-[#F8FAFC] p-4"
+              >
+                <div>
+                  <div className="text-xs font-semibold text-blue-700">
+                    {pickText(item.category, lang)}
+                  </div>
+                  <h3 className="mt-1 font-display text-sm font-bold text-slate-900 leading-snug">
+                    {pickText(item.title, lang)}
+                  </h3>
+                  <p className="mt-2 text-xs text-slate-600 leading-relaxed">
+                    {pickText(item.description, lang)}
+                  </p>
+                </div>
+                <div className="mt-3 pt-2.5 border-t border-slate-200">
+                  <a
+                    href={affiliateUrl}
+                    target={AFFILIATE_LINK_TARGET}
+                    rel={AFFILIATE_LINK_REL}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800 hover:text-red-600 transition-colors"
+                  >
+                    <span>{ui.affiliateVisitLink}</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </article>
             );
           })}
         </div>

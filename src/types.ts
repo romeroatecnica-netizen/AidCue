@@ -24,6 +24,8 @@ export type ProtocolId =
 
 export type TrainingMode = 'simulator' | 'guides' | 'drill' | 'clinic';
 
+export type SitePage = 'home' | 'about' | 'privacy' | 'cookies' | 'legal' | 'contact';
+
 export type LocalizedText = Record<LangCode, string>;
 
 export interface ProtocolStep {
